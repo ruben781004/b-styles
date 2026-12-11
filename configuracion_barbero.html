@@ -488,8 +488,7 @@
 
     <!-- Scripts de control y conexión con la API -->
     <script>
-    const API = 'http://127.0.0.1:8000';
-
+    const API = window.location.origin;
     function actualizarPosicionNavPorScroll() {
         const navBar = document.getElementById('nav-inline-bar');
         if (!navBar) return;
