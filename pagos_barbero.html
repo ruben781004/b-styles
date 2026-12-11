@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B STYLES - Control de Pagos del Barbero</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="BARBERIA.css">
+    <style>
+        body {
+            background-color: #0b0b0b;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 30px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        header::before {
+            content: "";
+            width: 45px;
+        }
+
+        .brand-title {
+            margin: 0 auto !important;
+            text-align: center;
+            color: #d4af37;
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .close-window-btn {
+            background: none;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14%;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #d4af37;
+            font-size: 1.2rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .close-window-btn:hover {
+            background-color: #d4af37;
+            color: #000000;
+            transform: scale(1.08);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
+        }
+
+        .pagos-main-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            margin: 120px auto 120px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pagos-header-card {
+            
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            backdrop-filter: blur(8px);
+        }
+
+        .pagos-title-group h2 {
+            color: #d4af37;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+        }
+
+        .pagos-title-group p {
+            color: #cccccc;
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        .mes-selector-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+        }
+
+        .mes-selector-box select {
+            background: #1a1a1a;
+            color: #d4af37;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .pagos-container {
+            
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+            overflow-x: auto;
+            flex: 1;
+            backdrop-filter: blur(8px);
+        }
+
+        .pagos-table {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .pagos-table th {
+            color: #d4af37;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+            border-right: 1px solid rgba(212, 175, 55, 0.22);
+            padding: 12px 15px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .pagos-table th:last-child {
+            border-right: none;
+        }
+
+        .pagos-table td {
+            padding: 15px;
+            border-right: 1px solid rgba(212, 175, 55, 0.16);
+            color: #eeeeee;
+        }
+
+        .pagos-table td:last-child {
+            border-right: none;
+        }
+
+        .pagos-table tr.fila-pago td {
+            border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+        }
+
+        .pagos-table tr.fila-pago:last-child td {
+            border-bottom: none;
+        }
+
+        .pagos-table tr:hover {
+            background: rgba(212, 175, 55, 0.04);
+        }
+
+        .resumen-pagos-pie {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
+            font-size: 0.88rem;
+        }
+
+        .resumen-col {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .resumen-col.derecha {
+            align-items: flex-end;
+            text-align: left;
+            margin-left: auto;
+        }
+
+        .resumen-item {
+            display: flex;
+            justify-content: flex-start;
+            align-items: baseline;
+            gap: 10px;
+            color: #eeeeee;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .resumen-col:not(.derecha) .resumen-item {
+            width: 195px;
+        }
+
+        .resumen-col.derecha .resumen-item {
+            width: 225px;
+        }
+
+        .resumen-item span {
+            margin-left: auto;
+            color: #d4af37;
+            font-weight: 700;
+            text-align: left;
+            min-width: 90px;
+        }
+
+        .bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .nav-link-gold {
+            color: #d4af37;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="brand-title">B STYLES</h1>
+        <button class="close-window-btn" onclick="window.location.href='dashboard_barbero.html'" title="Volver al panel">✕</button>
+    </header>
+
+    <main class="pagos-main-wrapper">
+        <div class="pagos-header-card">
+            <div class="pagos-title-group">
+                <h2 id="barbero-pagos-titulo">Pagos Adelantados del Barbero</h2>
+                <p>Visualiza los pagos aprobados por PIX, débito y crédito y tus totales acumulados.</p>
+            </div>
+
+            <div class="mes-selector-box">
+                <label for="filtro-mes">Mes:</label>
+                <select id="filtro-mes" onchange="cargarPagos()">
+                    <option value="todos">Todos los meses</option>
+                    <option value="11">Noviembre 2026</option>
+                    <option value="12">Diciembre 2026</option>
+                    <option value="01">Enero 2027</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="pagos-container">
+            <table class="pagos-table">
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Visitas</th>
+                        <th>Fecha</th>
+                        <th>Método de Pago</th>
+                        <th>Monto</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-pagos-body">
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: #888; padding: 30px;">Cargando pagos...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="resumen-pagos-pie">
+                <div class="resumen-col">
+                    <div class="resumen-item">PIX <span id="cnt-pix">0 personas</span></div>
+                    <div class="resumen-item">DÉBITO <span id="cnt-debito">0 personas</span></div>
+                    <div class="resumen-item">CRÉDITO <span id="cnt-credito">0 personas</span></div>
+                </div>
+                <div class="resumen-col derecha">
+                    <div class="resumen-item">TOTAL DÍA <span id="total-dia">0 reais</span></div>
+                    <div class="resumen-item">TOTAL MES <span id="total-mes">0 reais</span></div>
+                    <div class="resumen-item">TOTAL AÑO <span id="total-anio">0 reais</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="dashboard_barbero.html" class="nav-link-gold">← Volver al Panel del Barbero</a>
+            <button type="button" class="nav-link-gold" onclick="actualizarYVerificarPagos()">Actualizar Pagos 🔄</button>
+        </div>
+    </main>
+
+    <script>
+        const API = 'http://127.0.0.1:8000';
+
+        function obtenerBarberoLogueado() {
+            try {
+                const raw = sessionStorage.getItem('barbero') || localStorage.getItem('barbero') || localStorage.getItem('barbero_b_styles');
+                if (raw) {
+                    const obj = JSON.parse(raw);
+                    if (obj && obj.id) return obj;
+                }
+            } catch (e) {}
+            return {
+                id: localStorage.getItem('barbero_logueado_id') || localStorage.getItem('barbero_id') || '',
+                nombre: localStorage.getItem('barbero_logueado_nombre') || ''
+            };
+        }
+
+        function formatoReais(valor) {
+            const num = Number(valor || 0);
+            const limpio = Number.isInteger(num) ? String(num) : num.toFixed(2).replace('.', ',');
+            return `${limpio} reais`;
+        }
+
+        function formatearFechaCorta(fechaIso) {
+            if (!fechaIso) return '-';
+            const d = new Date(fechaIso);
+            if (isNaN(d.getTime())) return String(fechaIso).slice(0, 10);
+            const dia = String(d.getDate()).padStart(2, '0');
+            const mes = String(d.getMonth() + 1).padStart(2, '0');
+            const anio = String(d.getFullYear()).slice(-2);
+            return `${dia}-${mes}-${anio}`;
+        }
+
+        function normalizarMetodo(metodo) {
+            const m = (metodo || '').toLowerCase().trim();
+            if (m === 'debito' || m === 'débito' || m === 'debit') return 'DEBITO';
+            if (m === 'credito' || m === 'crédito' || m === 'credit') return 'CREDITO';
+            if (m === 'checkout' || m === 'checkout_pro') return 'CHECKOUT';
+            return 'PIX';
+        }
+
+        function claveCliente(p) {
+            if (p.cliente_id) return `id:${p.cliente_id}`;
+            return `nom:${(p.cliente_nombre || '').trim().toLowerCase()}`;
+        }
+
+        function obtenerFechaRegistro(p) {
+            return p.fecha_pago || p.fecha_hora_inicio || p.fecha_creacion || '';
+        }
+
+        function renderizarPagos(listaCompleta) {
+            const tbody = document.getElementById('tabla-pagos-body');
+            const mesSeleccionado = document.getElementById('filtro-mes').value;
+
+            const aprobadosTodos = listaCompleta
+                .filter(p => (p.estado || '').toLowerCase() === 'aprobado')
+                .slice()
+                .sort((a, b) => new Date(obtenerFechaRegistro(a)) - new Date(obtenerFechaRegistro(b)));
+
+            const acumuladoPorCliente = {};
+            const aprobadosConVisitas = aprobadosTodos.map(p => {
+                const key = claveCliente(p);
+                acumuladoPorCliente[key] = (acumuladoPorCliente[key] || 0) + 1;
+                return {
+                    ...p,
+                    visitas_acumuladas: acumuladoPorCliente[key]
+                };
+            });
+
+            const filasTabla = aprobadosConVisitas.filter(p => {
+                if (mesSeleccionado === 'todos') return true;
+                const f = new Date(obtenerFechaRegistro(p));
+                if (isNaN(f.getTime())) return true;
+                return (f.getMonth() + 1) === Number(mesSeleccionado);
+            });
+
+            tbody.innerHTML = '';
+            if (filasTabla.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #777; padding: 30px;">No hay pagos aprobados para este período.</td></tr>`;
+            } else {
+                filasTabla.forEach(p => {
+                    const vis = p.visitas_acumuladas || 1;
+                    const tr = document.createElement('tr');
+                    tr.className = 'fila-pago';
+                    tr.innerHTML = `
+                        <td><strong>${(p.cliente_nombre || `CLIENTE #${p.cliente_id || ''}`).toUpperCase()}</strong></td>
+                        <td>${vis} ${vis === 1 ? 'visita' : 'visitas'}</td>
+                        <td>${formatearFechaCorta(obtenerFechaRegistro(p))}</td>
+                        <td>${normalizarMetodo(p.metodo)}</td>
+                        <td style="color: #d4af37; font-weight: 700;">${formatoReais(p.monto)}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            let cntPix = 0, cntDebito = 0, cntCredito = 0;
+            let totalDia = 0, totalMes = 0, totalAnio = 0;
+
+            const hoy = new Date();
+            const hoyDia = hoy.getDate();
+            const hoyMes = hoy.getMonth();
+            const hoyAnio = hoy.getFullYear();
+
+            aprobadosTodos.forEach(p => {
+                const met = normalizarMetodo(p.metodo);
+                if (met === 'PIX') cntPix++;
+                else if (met === 'DEBITO') cntDebito++;
+                else if (met === 'CREDITO' || met === 'CHECKOUT') cntCredito++;
+
+                const monto = Number(p.monto || 0);
+                const f = new Date(obtenerFechaRegistro(p));
+                if (!isNaN(f.getTime())) {
+                    if (f.getFullYear() === hoyAnio) {
+                        totalAnio += monto;
+                        if (f.getMonth() === hoyMes) {
+                            totalMes += monto;
+                            if (f.getDate() === hoyDia) {
+                                totalDia += monto;
+                            }
+                        }
+                    }
+                } else {
+                    totalAnio += monto;
+                    totalMes += monto;
+                    totalDia += monto;
+                }
+            });
+
+            document.getElementById('cnt-pix').textContent = `${cntPix} personas`;
+            document.getElementById('cnt-debito').textContent = `${cntDebito} personas`;
+            document.getElementById('cnt-credito').textContent = `${cntCredito} personas`;
+
+            document.getElementById('total-dia').textContent = formatoReais(totalDia);
+            document.getElementById('total-mes').textContent = formatoReais(totalMes);
+            document.getElementById('total-anio').textContent = formatoReais(totalAnio);
+        }
+
+        async function consultarPagosServidor(barberoId) {
+            const res = await fetch(`${API}/barberos/${barberoId}/pagos`, { cache: 'no-store' });
+            if (!res.ok) throw new Error('Error al consultar pagos');
+            const data = await res.json();
+            return Array.isArray(data) ? data : [];
+        }
+
+        async function cargarPagos() {
+            const barberoActual = obtenerBarberoLogueado();
+            const barberoId = barberoActual.id;
+
+            if (!barberoId) {
+                renderizarPagos([]);
+                return;
+            }
+
+            try {
+                const lista = await consultarPagosServidor(barberoId);
+                renderizarPagos(lista);
+            } catch (e) {
+                renderizarPagos([]);
+            }
+        }
+
+        async function actualizarYVerificarPagos() {
+            const barberoActual = obtenerBarberoLogueado();
+            const barberoId = barberoActual.id;
+            if (!barberoId) {
+                renderizarPagos([]);
+                return;
+            }
+
+            try {
+                const lista = await consultarPagosServidor(barberoId);
+                const pendientes = lista.filter(p => (p.estado || '').toLowerCase() === 'pendiente' && p.reserva_id);
+
+                for (const p of pendientes) {
+                    try {
+                        await fetch(`${API}/pagos/reserva/${p.reserva_id}`, { cache: 'no-store' });
+                    } catch (_) {}
+                }
+
+                const actualizada = await consultarPagosServidor(barberoId);
+                renderizarPagos(actualizada);
+            } catch (e) {
+                renderizarPagos([]);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const barberoActual = obtenerBarberoLogueado();
+            if (barberoActual.nombre) {
+                document.getElementById('barbero-pagos-titulo').textContent = `Pagos Adelantados - ${barberoActual.nombre}`;
+            }
+
+            const selectMes = document.getElementById('filtro-mes');
+            const mesActualStr = String(new Date().getMonth() + 1).padStart(2, '0');
+            if (['11', '12', '01'].includes(mesActualStr)) {
+                selectMes.value = mesActualStr;
+            }
+
+            cargarPagos();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B STYLES - Preferencias del Cliente</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="BARBERIA.css">
+    <style>
+        body {
+            background-color: #0b0b0b;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 30px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        header::before {
+            content: "";
+            width: 42px;
+        }
+
+        .brand-title {
+            margin: 0 auto !important;
+            text-align: center;
+            color: #d4af37;
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .close-window-btn {
+            background: none;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14%;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #d4af37;
+            font-size: 1.2rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .close-window-btn:hover {
+            background-color: #d4af37;
+            color: #000000;
+            transform: scale(1.08);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
+        }
+
+        .pref-wrapper {
+            width: 100%;
+            max-width: 920px;
+            margin: 15px auto 30px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .pref-card {
+            
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+             backdrop-filter: blur(8px) !important;
+        }
+
+        .pref-card h2, .pref-card h3 {
+            color: #d4af37;
+            text-transform: uppercase;
+            margin: 0 0 14px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 8px;
+        }
+
+        .pref-card h2 {
+            font-size: 1.2rem;
+        }
+
+        .pref-card h3 {
+            font-size: 1rem;
+        }
+
+        .campo-grupo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .campo-label {
+            color: #d4af37;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .input-bst {
+            background: rgba(18, 18, 18, 0.92);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 8px;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.88rem;
+            padding: 10px 12px;
+            outline: none;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .input-bst:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.35);
+        }
+
+        /* SERVICIOS OFRECIDOS */
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .servicio-chip {
+            background: rgba(18, 18, 18, 0.85);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 8px;
+            padding: 9px 11px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        /* MEDIDAS DE MÁQUINA */
+        .maquina-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .maquina-fila {
+            display: grid;
+            grid-template-columns: 160px 1fr 38px;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-eliminar-fila {
+            background: rgba(20, 20, 20, 0.9);
+             border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #d4af37;
+            border-radius: 8px;
+            height: 38px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .btn-eliminar-fila:hover {
+            background: #d4af37;
+            color: #000000;
+        }
+
+        .btn-agregar-nivel {
+            background: transparent;
+            border: 1px dashed #d4af37;
+            color: #d4af37;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s ease;
+        }
+
+        .btn-agregar-nivel:hover {
+            background: rgba(212, 175, 55, 0.15);
+        }
+
+        /* HERRAMIENTAS: CUCHILLA, TINTES, ETC. */
+        .herramienta-box {
+            background: rgba(18, 18, 18, 0.7);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+        }
+
+        .check-cabecera {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .check-cabecera-izq {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .check-bst {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 1px solid #d4af37;
+            border-radius: 5px;
+            background: rgba(10, 10, 10, 0.9);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .check-bst:checked {
+            background: #d4af37;
+        }
+
+        .check-bst:checked::after {
+            content: "✔";
+            color: #000000;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .herramienta-titulo {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        .estado-uso-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #bbb;
+        }
+
+        .estado-uso-tag.activo {
+            background: rgba(212, 175, 55, 0.2);
+            color: #d4af37;
+            border-color: #d4af37;
+        }
+
+        .detalle-herramienta {
+            margin-top: 12px;
+            display: none;
+        }
+
+        /* FOTOS DEL CORTE Y BOTÓN DE CÁMARA */
+        .acciones-foto-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-camara-bst {
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-camara-bst:hover {
+            background: #d4af37;
+            color: #000000;
+        }
+
+        .btn-galeria-bst {
+            background: rgba(18, 18, 18, 0.92);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #e4e4e4;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-galeria-bst:hover {
+            border-color: #d4af37;
+            color: #d4af37;
+        }
+
+        .input-foto-oculto {
+            display: none;
+        }
+
+        .galeria-preview-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .preview-foto-item {
+            position: relative;
+            width: 125px;
+            height: 125px;
+        }
+
+        .preview-foto-corte {
+            width: 125px;
+            height: 125px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #d4af37;
+        }
+
+        .btn-quitar-foto {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: rgba(0, 0, 0, 0.8);
+            color: #ff6b7a;
+            border: 1px solid #ff6b7a;
+            border-radius: 6px;
+            width: 24px;
+            height: 24px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-guardar-pref {
+            width: 100%;
+            background: #d4af37;
+            color: #000000;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-guardar-pref:hover {
+            opacity: 0.92;
+        }
+
+        /* HISTORIAL GUARDADO */
+        .historial-item {
+            background: rgba(20, 20, 20, 0.75);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .historial-fotos-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+
+        .historial-foto {
+            width: 105px;
+            height: 105px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+        }
+
+        .bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 920px;
+            margin: 10px auto 25px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .nav-link-gold {
+            color: #d4af37;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        @media (max-width: 600px) {
+            .maquina-fila {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="brand-title">B STYLES</h1>
+        <button class="close-window-btn" onclick="window.location.href='dashboard_barbero.html'" title="Volver al panel">✕</button>
+    </header>
+
+    <main class="pref-wrapper">
+        <!-- CLIENTE -->
+        <div class="pref-card">
+            <h2>Ficha y Preferencias del Cliente</h2>
+            <div class="campo-grupo" style="margin-bottom: 0;">
+                <label class="campo-label" for="nombre-cliente-pref">Nombre del Cliente</label>
+                <input type="text" id="nombre-cliente-pref" class="input-bst" placeholder="Escribe el nombre del cliente para guardar o buscar su historial" oninput="renderizarHistorial()">
+            </div>
+        </div>
+
+        <!-- SERVICIOS OFRECIDOS -->
+        <div class="pref-card">
+            <h3>1. Servicios Ofrecidos en Esta Visita</h3>
+            <div class="servicios-grid" id="lista-servicios-ofrecidos">
+                <label class="servicio-chip"><input type="checkbox" class="check-bst servicio-item" value="Corte Clásico"> Corte Clásico</label>
+                <label class="servicio-chip"><input type="checkbox" class="check-bst servicio-item" value="Degradê / Fade"> Degradê / Fade</label>
+                <label class="servicio-chip"><input type="checkbox" class="check-bst servicio-item" value="Barba"> Barba</label>
+                <label class="servicio-chip"><input type="checkbox" class="check-bst servicio-item" value="Barboterapia"> Barboterapia</label>
+                <label class="servicio-chip"><input type="checkbox" class="check-bst servicio-item" value="Pezinho / Contornos"> Pezinho / Contornos</label>
+                <label class="servicio-chip"><input type="checkbox" class="check-bst servicio-item" value="Sobrancelha"> Sobrancelha</label>
+                <label class="servicio-chip"><input type="checkbox" class="check-bst servicio-item" value="Tinte / Pigmentación"> Tinte / Pigmentación</label>
+                <label class="servicio-chip"><input type="checkbox" class="check-bst servicio-item" value="Alisado / Hidratación"> Alisado / Hidratación</label>
+            </div>
+            <input type="text" id="otro-servicio-txt" class="input-bst" placeholder="Otro servicio o detalle adicional (opcional)">
+        </div>
+
+        <!-- MEDIDAS DE MÁQUINA -->
+        <div class="pref-card">
+            <h3>2. Medidas de Máquina y Dónde Se Usaron</h3>
+            <div id="lista-niveles-maquina" class="maquina-lista"></div>
+            <button type="button" class="btn-agregar-nivel" onclick="agregarFilaMaquina()">+ Agregar medida de máquina</button>
+        </div>
+
+        <!-- CUCHILLA, TINTES Y DETALLES -->
+        <div class="pref-card">
+            <h3>3. Cuchilla, Tintes y Otros Detalles</h3>
+
+            <!-- CUCHILLA / NAVAJA -->
+            <div class="herramienta-box">
+                <label class="check-cabecera">
+                    <span class="check-cabecera-izq">
+                        <input type="checkbox" id="check-cuchilla" class="check-bst" onchange="toggleHerramienta('cuchilla')">
+                        <span class="herramienta-titulo">Cuchilla / Navaja</span>
+                    </span>
+                    <span id="badge-cuchilla" class="estado-uso-tag">NO SE USÓ</span>
+                </label>
+                <div id="detalle-cuchilla" class="detalle-herramienta">
+                    <input type="text" id="notas-cuchilla" class="input-bst" placeholder="¿Dónde usó la cuchilla? (ej. Contornos, nuca, cerquillo, barba...)">
+                </div>
+            </div>
+
+            <!-- TINTES -->
+            <div class="herramienta-box">
+                <label class="check-cabecera">
+                    <span class="check-cabecera-izq">
+                        <input type="checkbox" id="check-tintes" class="check-bst" onchange="toggleHerramienta('tintes')">
+                        <span class="herramienta-titulo">Tintes / Pigmentación / Color</span>
+                    </span>
+                    <span id="badge-tintes" class="estado-uso-tag">NO SE USÓ</span>
+                </label>
+                <div id="detalle-tintes" class="detalle-herramienta">
+                    <input type="text" id="notas-tintes" class="input-bst" placeholder="Tono, marca, producto o zona aplicada (ej. Negro azabache en barba, pigmentación frontal...)">
+                </div>
+            </div>
+
+            <!-- OTROS DETALLES -->
+            <div class="herramienta-box" style="margin-bottom: 0;">
+                <div class="campo-grupo" style="margin-bottom: 0;">
+                    <label class="campo-label" for="notas-generales">Otras preferencias o notas del corte</label>
+                    <input type="text" id="notas-generales" class="input-bst" placeholder="Ej. Remolino en coronilla, deja flequillo largo, prefiere acabado...">
+                </div>
+            </div>
+        </div>
+
+        <!-- FOTOS DE REFERENCIA -->
+        <div class="pref-card">
+            <h3>4. Fotos del Cliente (Referencia del Corte)</h3>
+            <p style="color: #bbb; font-size: 0.82rem; margin-top: 0; margin-bottom: 10px;">
+                Toma o sube varias fotos para registrar cómo quedó el corte para servicios futuros.
+            </p>
+            <div class="acciones-foto-row">
+                <button type="button" class="btn-camara-bst" onclick="abrirCamaraTelefono()" title="Abrir cámara del teléfono">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                    <span>Cámara</span>
+                </button>
+                <button type="button" class="btn-galeria-bst" onclick="abrirGaleriaFotos()">
+                    <span>Elegir archivos</span>
+                </button>
+            </div>
+            <input type="file" id="foto-camara-input" accept="image/*" capture="environment" class="input-foto-oculto" onchange="agregarFotos(event)">
+            <input type="file" id="foto-corte-input" accept="image/*" multiple class="input-foto-oculto" onchange="agregarFotos(event)">
+            <div id="galeria-preview" class="galeria-preview-grid"></div>
+        </div>
+
+        <button type="button" class="btn-guardar-pref" onclick="guardarPreferenciaCliente()">Guardar Registro del Cliente</button>
+
+        <!-- HISTORIAL -->
+        <div class="pref-card">
+            <h3>Historial Guardado por Cliente</h3>
+            <div id="contenedor-historial-pref">
+                <p style="color: #888; font-size: 0.85rem; margin: 0;">No hay registros guardados todavía.</p>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="dashboard_barbero.html" class="nav-link-gold">← Volver al Panel</a>
+        </div>
+    </main>
+
+    <script>
+        const CLAVE_PREFERENCIAS = 'b_styles_preferencias_clientes';
+        let fotosActuales = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            agregarFilaMaquina('#1', 'Laterales bajos');
+            renderizarHistorial();
+        });
+
+        function abrirCamaraTelefono() {
+            const inputCamara = document.getElementById('foto-camara-input');
+            if (inputCamara) {
+                inputCamara.click();
+            }
+        }
+
+        function abrirGaleriaFotos() {
+            const inputGaleria = document.getElementById('foto-corte-input');
+            if (inputGaleria) {
+                inputGaleria.click();
+            }
+        }
+
+        function agregarFilaMaquina(nivelDefault = '', zonaDefault = '') {
+            const lista = document.getElementById('lista-niveles-maquina');
+            const fila = document.createElement('div');
+            fila.className = 'maquina-fila';
+            fila.innerHTML = `
+                <input type="text" class="input-bst input-nivel" placeholder="Medida (ej. #0.5, #1, #2)" value="${nivelDefault}">
+                <input type="text" class="input-bst input-zona" placeholder="Explica dónde la usaste (ej. Lateral, conexión, nuca...)" value="${zonaDefault}">
+                <button type="button" class="btn-eliminar-fila" onclick="this.parentElement.remove()" title="Quitar">✕</button>
+            `;
+            lista.appendChild(fila);
+        }
+
+        function toggleHerramienta(tipo) {
+            const check = document.getElementById(`check-${tipo}`);
+            const badge = document.getElementById(`badge-${tipo}`);
+            const detalle = document.getElementById(`detalle-${tipo}`);
+
+            if (check.checked) {
+                badge.textContent = 'SÍ SE USÓ';
+                badge.classList.add('activo');
+                detalle.style.display = 'block';
+            } else {
+                badge.textContent = 'NO SE USÓ';
+                badge.classList.remove('activo');
+                detalle.style.display = 'none';
+            }
+        }
+
+        function agregarFotos(event) {
+            const archivos = Array.from(event.target.files || []);
+            archivos.forEach(archivo => {
+                const lector = new FileReader();
+                lector.onload = (e) => {
+                    fotosActuales.push(e.target.result);
+                    renderizarPreviewFotos();
+                };
+                lector.readAsDataURL(archivo);
+            });
+            event.target.value = '';
+        }
+
+        function quitarFotoPreview(idx) {
+            fotosActuales.splice(idx, 1);
+            renderizarPreviewFotos();
+        }
+
+        function renderizarPreviewFotos() {
+            const cont = document.getElementById('galeria-preview');
+            cont.innerHTML = '';
+            fotosActuales.forEach((src, idx) => {
+                const wrap = document.createElement('div');
+                wrap.className = 'preview-foto-item';
+                wrap.innerHTML = `
+                    <img src="${src}" alt="Foto ${idx + 1}" class="preview-foto-corte">
+                    <button type="button" class="btn-quitar-foto" onclick="quitarFotoPreview(${idx})" title="Quitar foto">✕</button>
+                `;
+                cont.appendChild(wrap);
+            });
+        }
+
+        function guardarPreferenciaCliente() {
+            const clienteNombre = document.getElementById('nombre-cliente-pref').value.trim();
+            if (!clienteNombre) {
+                alert('Por favor escribe el nombre del cliente.');
+                return;
+            }
+
+            const servicios = Array.from(document.querySelectorAll('.servicio-item:checked')).map(cb => cb.value);
+            const otroServicio = document.getElementById('otro-servicio-txt').value.trim();
+            if (otroServicio) {
+                servicios.push(otroServicio);
+            }
+
+            const nivelesMaquina = [];
+            document.querySelectorAll('.maquina-fila').forEach(fila => {
+                const nivel = fila.querySelector('.input-nivel').value.trim();
+                const zona = fila.querySelector('.input-zona').value.trim();
+                if (nivel || zona) {
+                    nivelesMaquina.push({
+                        nivel: nivel || 'Sin medida',
+                        zona: zona || 'Sin explicación'
+                    });
+                }
+            });
+
+            const usoCuchilla = document.getElementById('check-cuchilla').checked;
+            const notasCuchilla = document.getElementById('notas-cuchilla').value.trim();
+
+            const usoTintes = document.getElementById('check-tintes').checked;
+            const notasTintes = document.getElementById('notas-tintes').value.trim();
+
+            const notasGenerales = document.getElementById('notas-generales').value.trim();
+
+            const registro = {
+                id: Date.now(),
+                cliente: clienteNombre,
+                fecha: new Date().toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }),
+                servicios,
+                maquina: nivelesMaquina,
+                cuchilla: { usado: usoCuchilla, detalle: notasCuchilla },
+                tintes: { usado: usoTintes, detalle: notasTintes },
+                notas: notasGenerales,
+                fotos: [...fotosActuales]
+            };
+
+            const historial = JSON.parse(localStorage.getItem(CLAVE_PREFERENCIAS) || '[]');
+            historial.unshift(registro);
+            localStorage.setItem(CLAVE_PREFERENCIAS, JSON.stringify(historial));
+
+            fotosActuales = [];
+            renderizarPreviewFotos();
+            document.getElementById('otro-servicio-txt').value = '';
+            document.getElementById('notas-generales').value = '';
+
+            alert('Registro del cliente guardado.');
+            renderizarHistorial();
+        }
+
+        function renderizarHistorial() {
+            const contenedor = document.getElementById('contenedor-historial-pref');
+            const filtro = document.getElementById('nombre-cliente-pref').value.trim().toLowerCase();
+            const historial = JSON.parse(localStorage.getItem(CLAVE_PREFERENCIAS) || '[]');
+
+            const lista = filtro
+                ? historial.filter(item => (item.cliente || '').toLowerCase().includes(filtro))
+                : historial;
+
+            if (lista.length === 0) {
+                contenedor.innerHTML = `<p style="color: #888; font-size: 0.85rem; margin: 0;">No hay registros guardados para mostrar.</p>`;
+                return;
+            }
+
+            contenedor.innerHTML = '';
+            lista.forEach(item => {
+                const serviciosTxt = item.servicios && item.servicios.length > 0 ? item.servicios.join(', ') : 'No especificado';
+                const maquinaHtml = item.maquina && item.maquina.length > 0
+                    ? item.maquina.map(m => `<li><strong>${m.nivel}:</strong> ${m.zona}</li>`).join('')
+                    : '<li>Sin medidas registradas</li>';
+
+                const cuchillaTxt = item.cuchilla && item.cuchilla.usado
+                    ? `Sí${item.cuchilla.detalle ? ` — ${item.cuchilla.detalle}` : ''}`
+                    : 'No';
+
+                const tintesTxt = item.tintes && item.tintes.usado
+                    ? `Sí${item.tintes.detalle ? ` — ${item.tintes.detalle}` : ''}`
+                    : 'No';
+
+                const fotosHtml = Array.isArray(item.fotos) && item.fotos.length > 0
+                    ? `<div class="historial-fotos-row">${item.fotos.map(f => `<img src="${f}" alt="Corte de ${item.cliente}" class="historial-foto">`).join('')}</div>`
+                    : '';
+
+                const card = document.createElement('div');
+                card.className = 'historial-item';
+                card.innerHTML = `
+                    <div style="flex: 1; min-width: 250px; font-size: 0.85rem;">
+                        <div style="color: #d4af37; font-weight: 700; margin-bottom: 6px;">
+                            ${item.cliente} <span style="color: #999; font-weight: 400;">(${item.fecha})</span>
+                        </div>
+                        <div style="margin-bottom: 6px;"><strong style="color: #d4af37;">Servicios:</strong> ${serviciosTxt}</div>
+                        <div style="color: #ccc; font-weight: 600;">Máquina:</div>
+                        <ul style="margin: 4px 0 8px 18px; padding: 0; color: #fff;">${maquinaHtml}</ul>
+                        <div style="margin-bottom: 4px;"><strong style="color: #d4af37;">Cuchilla:</strong> ${cuchillaTxt}</div>
+                        <div style="margin-bottom: 4px;"><strong style="color: #d4af37;">Tintes:</strong> ${tintesTxt}</div>
+                        ${item.notas ? `<div><strong style="color: #d4af37;">Notas:</strong> ${item.notas}</div>` : ''}
+                    </div>
+                    ${fotosHtml}
+                `;
+                contenedor.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>

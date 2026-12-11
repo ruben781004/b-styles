@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B STYLES - Acceso y Registro de Barberos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="BARBERIA.css">
+    <style>
+        .profile-upload-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .profile-preview-wrapper {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            background: rgba(15, 15, 15, 0.9);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .profile-preview-wrapper:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+
+        .profile-preview-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+        }
+
+        .profile-upload-content {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .profile-upload-icon {
+            font-size: 1.1rem;
+        }
+
+        .profile-upload-text {
+            color: #d4af37;
+            font-size: 0.95rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        .profile-upload-input {
+            display: none;
+        }
+
+        .input-password-wrapper input {
+            position: relative;
+            z-index: 2;
+            pointer-events: auto !important;
+        }
+
+        .input-password-wrapper .toggle-eye {
+            z-index: 3;
+            pointer-events: auto !important;
+        }
+
+        .recover-hint {
+            font-size: 0.9rem;
+            color: #cccccc;
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+
+        .recover-status {
+            font-size: 0.9rem;
+            color: #d4af37;
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+
+        .btn-secondary-link {
+            display: block;
+            text-align: center;
+            margin-top: 12px;
+            color: #d4af37;
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .btn-secondary-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <h1 class="brand-title">B STYLES</h1>
+    </header>
+
+    <main class="auth-wrapper">
+        <div class="auth-single-container">
+            
+            <!-- Botones de pestañas superiores para alternar vistas -->
+            <div class="auth-tabs">
+                <button type="button" id="tab-login" class="tab-btn active" onclick="mostrarSeccion('login')">Inicia sesión</button>
+                <button type="button" id="tab-register" class="tab-btn" onclick="mostrarSeccion('register')">Registrarse</button>
+            </div>
+
+            <!-- SECCIÓN 1: INICIAR SESIÓN -->
+            <div id="section-login" class="auth-section">
+                <form class="auth-form-single" onsubmit="loginBarbero(event)">
+                    <div class="form-group">
+                        <label for="login-phone">Teléfono<span class="required">*</span></label>
+                        <input type="tel" id="login-phone" placeholder="(41) 99999-9999" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password">Contraseña<span class="required">*</span></label>
+                        <div class="input-password-wrapper">
+                            <input type="password" id="login-password" placeholder="••••••••" required>
+                            <span class="toggle-eye" onclick="togglePassword('login-password')">👁</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-gold btn-full">Entrar</button>
+
+                    <div class="divider"><span>o</span></div>
+
+                    <div class="forgot-section">
+                        <p class="forgot-text">¿Has olvidado tu contraseña?</p>
+                        <a href="#" class="btn-outline-full" onclick="abrirRecuperacion(event)">Cambiar contraseña</a>
+                        <a href="#" class="help-link" onclick="abrirRecuperacion(event)">¿Tienes problemas para iniciar sesión?</a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- SECCIÓN 2: REGISTRO -->
+            <div id="section-register" class="auth-section" style="display: none;">
+                <form id="form-register-barbero" class="auth-form-single" onsubmit="registrarBarbero(event)">
+                    
+                    <!-- Selector de Foto de Perfil -->
+                    <div class="profile-upload-container">
+                        <div class="profile-preview-wrapper" onclick="document.getElementById('reg-foto').click()" title="Subir foto de perfil">
+                            <img id="profile-preview" class="profile-preview-img" alt="Vista previa">
+                            <div id="upload-label-content" class="profile-upload-content">
+                                <span class="profile-upload-icon">📷</span>
+                                <span class="profile-upload-text">Subir</span>
+                            </div>
+                        </div>
+                        <input type="file" id="reg-foto" class="profile-upload-input" accept="image/*" onchange="previsualizarFoto(event)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-name">Nombre Completo<span class="required">*</span></label>
+                        <input type="text" id="reg-name" placeholder="Tu nombre" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-phone">Teléfono<span class="required">*</span></label>
+                        <input type="tel" id="reg-phone" placeholder="(41) 99999-9999" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-canal">Canal de confirmación<span class="required">*</span></label>
+                        <select id="reg-canal" onchange="actualizarDestinoSugerido()" required>
+                            <option value="gmail">Gmail (Correo)</option>
+                            <option value="whatsapp">WhatsApp</option>
+                            <option value="messenger">Messenger</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="reg-destino-label" for="reg-destino">Destino de envío<span class="required">*</span></label>
+                        <input type="text" id="reg-destino" placeholder="ejemplo@correo.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-direccion">Dirección (Geolocalización)</label>
+                        <input type="text" id="reg-direccion" placeholder="Ej. Rua Marechal Floriano, 1200 - Curitiba">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-password">Contraseña<span class="required">*</span></label>
+                        <div class="input-password-wrapper">
+                            <input type="password" id="reg-password" placeholder="••••••••" required>
+                            <span class="toggle-eye" onclick="togglePassword('reg-password')">👁</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-gold btn-full">Crear cuenta</button>
+                </form>
+
+                <!-- Paso de verificación OTP de 6 dígitos tras registro -->
+                <form id="form-otp-barbero" class="auth-form-single" style="display: none;" onsubmit="verificarOtpBarbero(event)">
+                    <p id="otp-barbero-hint" class="recover-hint">Ingresa el código de 6 dígitos enviado a tu destino seleccionado.</p>
+
+                    <div class="form-group">
+                        <label for="otp-barbero-codigo">Código de 6 dígitos<span class="required">*</span></label>
+                        <input type="text" id="otp-barbero-codigo" placeholder="123456" maxlength="6" minlength="6" pattern="\d{6}" required>
+                    </div>
+
+                    <button type="submit" class="btn-gold btn-full">Confirmar código y entrar</button>
+                    <a href="#" class="btn-secondary-link" onclick="reenviarOtpBarbero(event)">Reenviar código</a>
+                    <a href="#" class="btn-secondary-link" onclick="volverAFormularioRegistro(event)">← Cambiar canal o destino</a>
+                </form>
+            </div>
+
+            <!-- SECCIÓN 3: RECUPERACIÓN DE CONTRASEÑA -->
+            <div id="section-recover" class="auth-section" style="display: none;">
+                <p id="recover-status" class="recover-status" style="display: none;"></p>
+
+                <!-- Paso 1: Solicitar código de 6 dígitos -->
+                <form id="form-recover-request" class="auth-form-single" onsubmit="solicitarCodigoRecuperacion(event)">
+                    <p class="recover-hint">Ingresa tu teléfono registrado para generar un código de recuperación de 6 dígitos válido por 15 minutos.</p>
+
+                    <div class="form-group">
+                        <label for="recover-phone">Teléfono registrado<span class="required">*</span></label>
+                        <input type="tel" id="recover-phone" placeholder="(41) 99999-9999" required>
+                    </div>
+
+                    <button type="submit" class="btn-gold btn-full">Enviar código</button>
+                    <a href="#" class="btn-secondary-link" onclick="volverALogin(event)">← Volver a iniciar sesión</a>
+                </form>
+
+                <!-- Paso 2: Confirmar código y nueva contraseña -->
+                <form id="form-recover-reset" class="auth-form-single" style="display: none;" onsubmit="restablecerPasswordBarbero(event)">
+                    <p class="recover-hint">Ingresa el código de 6 dígitos y tu nueva contraseña.</p>
+
+                    <div class="form-group">
+                        <label for="recover-code">Código de 6 dígitos<span class="required">*</span></label>
+                        <input type="text" id="recover-code" placeholder="123456" maxlength="6" minlength="6" pattern="\d{6}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recover-new-password">Nueva contraseña<span class="required">*</span></label>
+                        <div class="input-password-wrapper">
+                            <input type="password" id="recover-new-password" placeholder="••••••••" minlength="6" required>
+                            <span class="toggle-eye" onclick="togglePassword('recover-new-password')">👁</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-gold btn-full">Guardar nueva contraseña</button>
+                    <a href="#" class="btn-secondary-link" onclick="reiniciarPasoRecuperacion(event)">Solicitar otro código</a>
+                    <a href="#" class="btn-secondary-link" onclick="volverALogin(event)">← Volver a iniciar sesión</a>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="back-action">
+            <a href="index.html" class="back-link">← Volver al Inicio</a>
+        </div>
+    </main>
+
+    <!-- Script de control y conexión con la API -->
+    <script>
+        const API = 'http://127.0.0.1:8000';
+        let fotoPerfilBase64 = null;
+        let telefonoRecuperacionPendiente = "";
+        let registroBarberoPendiente = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            ['login-password', 'reg-password', 'recover-new-password'].forEach((id) => {
+                const input = document.getElementById(id);
+                if (input) {
+                    input.readOnly = false;
+                    input.disabled = false;
+                }
+            });
+
+            const phoneInput = document.getElementById('reg-phone');
+            const destinoInput = document.getElementById('reg-destino');
+
+            if (phoneInput) {
+                phoneInput.addEventListener('input', () => {
+                    if (document.getElementById('reg-canal').value === 'whatsapp' && !destinoInput.dataset.manual) {
+                        destinoInput.value = phoneInput.value.trim();
+                    }
+                });
+            }
+
+            if (destinoInput) {
+                destinoInput.addEventListener('input', () => {
+                    destinoInput.dataset.manual = destinoInput.value.trim() ? '1' : '';
+                });
+            }
+
+            actualizarDestinoSugerido();
+        });
+
+        function actualizarDestinoSugerido() {
+            const canal = document.getElementById('reg-canal').value;
+            const label = document.getElementById('reg-destino-label');
+            const destinoInput = document.getElementById('reg-destino');
+            const phoneVal = document.getElementById('reg-phone').value.trim();
+
+            if (canal === 'gmail') {
+                label.innerHTML = 'Correo de destino<span class="required">*</span>';
+                destinoInput.placeholder = 'ejemplo@correo.com';
+                if (!destinoInput.dataset.manual) {
+                    destinoInput.value = '';
+                }
+            } else if (canal === 'whatsapp') {
+                label.innerHTML = 'Número de WhatsApp<span class="required">*</span>';
+                destinoInput.placeholder = '+5541999999999';
+                if (!destinoInput.dataset.manual || !destinoInput.value.trim()) {
+                    destinoInput.value = phoneVal;
+                    destinoInput.dataset.manual = '';
+                }
+            } else {
+                label.innerHTML = 'ID o usuario de Messenger<span class="required">*</span>';
+                destinoInput.placeholder = 'PSID o identificador de Messenger';
+                if (!destinoInput.dataset.manual) {
+                    destinoInput.value = '';
+                }
+            }
+        }
+
+        function mostrarPasoOtpBarbero(mostrar) {
+            document.getElementById('form-register-barbero').style.display = mostrar ? 'none' : 'block';
+            document.getElementById('form-otp-barbero').style.display = mostrar ? 'block' : 'none';
+            if (mostrar) {
+                document.getElementById('otp-barbero-codigo').value = '';
+                document.getElementById('otp-barbero-codigo').focus();
+            }
+        }
+
+        function volverAFormularioRegistro(e) {
+            if (e) e.preventDefault();
+            mostrarPasoOtpBarbero(false);
+        }
+
+        async function leerJsonSeguro(response) {
+            const texto = await response.text();
+            if (!texto) return {};
+            try {
+                return JSON.parse(texto);
+            } catch (e) {
+                return { detail: texto };
+            }
+        }
+
+        function mostrarSeccion(seccion) {
+            const loginSec = document.getElementById('section-login');
+            const regSec = document.getElementById('section-register');
+            const recoverSec = document.getElementById('section-recover');
+            const tabLogin = document.getElementById('tab-login');
+            const tabRegister = document.getElementById('tab-register');
+
+            loginSec.style.display = 'none';
+            regSec.style.display = 'none';
+            recoverSec.style.display = 'none';
+            tabLogin.classList.remove('active');
+            tabRegister.classList.remove('active');
+
+            if (seccion === 'login') {
+                loginSec.style.display = 'block';
+                tabLogin.classList.add('active');
+            } else if (seccion === 'register') {
+                regSec.style.display = 'block';
+                tabRegister.classList.add('active');
+                mostrarPasoOtpBarbero(false);
+            } else if (seccion === 'recover') {
+                recoverSec.style.display = 'block';
+            }
+        }
+
+        function abrirRecuperacion(e) {
+            if (e) e.preventDefault();
+            const phoneLogin = document.getElementById('login-phone').value.trim();
+            if (phoneLogin) {
+                document.getElementById('recover-phone').value = phoneLogin;
+            }
+            const statusEl = document.getElementById('recover-status');
+            statusEl.style.display = 'none';
+            statusEl.textContent = '';
+            document.getElementById('form-recover-request').style.display = 'block';
+            document.getElementById('form-recover-reset').style.display = 'none';
+            mostrarSeccion('recover');
+        }
+
+        function reiniciarPasoRecuperacion(e) {
+            if (e) e.preventDefault();
+            const statusEl = document.getElementById('recover-status');
+            statusEl.style.display = 'none';
+            statusEl.textContent = '';
+            document.getElementById('form-recover-request').style.display = 'block';
+            document.getElementById('form-recover-reset').style.display = 'none';
+        }
+
+        function volverALogin(e) {
+            if (e) e.preventDefault();
+            mostrarSeccion('login');
+        }
+
+        function togglePassword(id) {
+            const passInput = document.getElementById(id);
+            passInput.type = passInput.type === 'password' ? 'text' : 'password';
+        }
+
+        function previsualizarFoto(event) {
+            const archivo = event.target.files[0];
+            if (!archivo) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_SIZE = 400;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height && width > MAX_SIZE) {
+                        height *= MAX_SIZE / width;
+                        width = MAX_SIZE;
+                    } else if (height > MAX_SIZE) {
+                        width *= MAX_SIZE / height;
+                        height = MAX_SIZE;
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    fotoPerfilBase64 = canvas.toDataURL('image/jpeg', 0.75);
+                    const previewImg = document.getElementById('profile-preview');
+                    const uploadContent = document.getElementById('upload-label-content');
+
+                    previewImg.src = fotoPerfilBase64;
+                    previewImg.style.display = 'block';
+                    uploadContent.style.display = 'none';
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(archivo);
+        }
+
+        function guardarSesionBarbero(barbero) {
+            const sesionLiviana = {
+                id: barbero.id,
+                nombre: barbero.nombre,
+                telefono: barbero.telefono,
+                direccion: barbero.direccion,
+                foto_perfil: barbero.foto_perfil || null,
+                hora_inicio: barbero.hora_inicio,
+                hora_fin: barbero.hora_fin,
+                almuerzo_inicio: barbero.almuerzo_inicio,
+                almuerzo_fin: barbero.almuerzo_fin
+            };
+
+            try {
+                sessionStorage.setItem('barbero', JSON.stringify(sesionLiviana));
+                localStorage.setItem('barbero', JSON.stringify(sesionLiviana));
+            } catch (storageErr) {
+                console.warn("No se pudo guardar la foto en storage por tamaño:", storageErr);
+                sesionLiviana.foto_perfil = null;
+                sessionStorage.setItem('barbero', JSON.stringify(sesionLiviana));
+                localStorage.setItem('barbero', JSON.stringify(sesionLiviana));
+            }
+
+            localStorage.setItem('barbero_logueado_id', String(barbero.id));
+            localStorage.setItem('barbero_logueado_nombre', barbero.nombre);
+        }
+
+        // 1. Manejar Inicio de Sesión de Barberos
+        async function loginBarbero(e) {
+            e.preventDefault();
+            const telefono = document.getElementById('login-phone').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            try {
+                const response = await fetch(`${API}/barberos/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ telefono, password })
+                });
+
+                const data = await leerJsonSeguro(response);
+
+                if (!response.ok) {
+                    throw new Error(data.detail || 'Teléfono o contraseña incorrectos.');
+                }
+
+                guardarSesionBarbero(data);
+                window.location.href = 'dashboard_barbero.html';
+            } catch (error) {
+                alert(error.message || 'No se pudo conectar con el servidor.');
+            }
+        }
+
+        // 2. Manejar Registro de Barberos
+        async function registrarBarbero(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('reg-name').value.trim();
+            const telefono = document.getElementById('reg-phone').value.trim();
+            const canal_confirmacion = document.getElementById('reg-canal').value;
+            const destino_confirmacion = document.getElementById('reg-destino').value.trim();
+            const direccion = document.getElementById('reg-direccion').value.trim();
+            const password = document.getElementById('reg-password').value;
+
+            const nuevoBarbero = {
+                nombre,
+                telefono,
+                password,
+                direccion: direccion || null,
+                foto_perfil: fotoPerfilBase64 || null,
+                hora_inicio: "09:00",
+                hora_fin: "19:00",
+                almuerzo_inicio: "13:00",
+                almuerzo_fin: "14:00",
+                canal_confirmacion,
+                destino_confirmacion
+            };
+
+            try {
+                const response = await fetch(`${API}/barberos/`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(nuevoBarbero)
+                });
+
+                const data = await leerJsonSeguro(response);
+
+                if (!response.ok) {
+                    throw new Error(data.detail || 'Error al registrar el barbero.');
+                }
+
+                registroBarberoPendiente = {
+                    barberoData: data,
+                    barbero_id: data.id,
+                    canal: canal_confirmacion,
+                    destino: destino_confirmacion
+                };
+                document.getElementById('otp-barbero-hint').textContent =
+                    `Ingresa el código de 6 dígitos enviado por ${canal_confirmacion} a ${destino_confirmacion}.`;
+                mostrarPasoOtpBarbero(true);
+            } catch (error) {
+                alert(error.message || 'No se pudo conectar con el servidor. Verifica que uvicorn esté encendido en el puerto 8000.');
+            }
+        }
+
+        // 2b. Verificar código OTP de 6 dígitos del registro
+        async function verificarOtpBarbero(e) {
+            e.preventDefault();
+
+            if (!registroBarberoPendiente) {
+                alert('No hay un registro pendiente de verificación.');
+                return;
+            }
+
+            const codigo = document.getElementById('otp-barbero-codigo').value.trim();
+
+            try {
+                const response = await fetch(`${API}/confirmacion/verificar`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        barbero_id: registroBarberoPendiente.barbero_id,
+                        canal: registroBarberoPendiente.canal,
+                        destino: registroBarberoPendiente.destino,
+                        codigo,
+                        proposito: "registro"
+                    })
+                });
+
+                const data = await leerJsonSeguro(response);
+
+                if (!response.ok) {
+                    throw new Error(data.detail || 'Código inválido o expirado.');
+                }
+
+                const sesionPendiente = registroBarberoPendiente.barberoData;
+                registroBarberoPendiente = null;
+                guardarSesionBarbero(sesionPendiente);
+                window.location.href = 'dashboard_barbero.html';
+            } catch (error) {
+                alert(error.message || 'No se pudo conectar con el servidor.');
+            }
+        }
+
+        // 2c. Reenviar código OTP de registro
+        async function reenviarOtpBarbero(e) {
+            if (e) e.preventDefault();
+
+            if (!registroBarberoPendiente) {
+                alert('No hay un registro pendiente para reenviar código.');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API}/confirmacion/enviar`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        barbero_id: registroBarberoPendiente.barbero_id,
+                        canal: registroBarberoPendiente.canal,
+                        destino: registroBarberoPendiente.destino,
+                        proposito: "registro"
+                    })
+                });
+
+                const data = await leerJsonSeguro(response);
+
+                if (!response.ok) {
+                    throw new Error(data.detail || 'No se pudo reenviar el código.');
+                }
+
+                alert(data.mensaje || `Código reenviado por ${registroBarberoPendiente.canal} a ${registroBarberoPendiente.destino}.`);
+            } catch (error) {
+                alert(error.message || 'No se pudo conectar con el servidor.');
+            }
+        }
+
+        // 3. Solicitar código de recuperación para barbero
+        async function solicitarCodigoRecuperacion(e) {
+            e.preventDefault();
+            const telefono = document.getElementById('recover-phone').value.trim();
+
+            try {
+                const response = await fetch(`${API}/barberos/forgot-password`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ telefono })
+                });
+
+                const data = await leerJsonSeguro(response);
+
+                if (!response.ok) {
+                    throw new Error(data.detail || 'No se pudo procesar la solicitud.');
+                }
+
+                telefonoRecuperacionPendiente = telefono;
+                document.getElementById('form-recover-request').style.display = 'none';
+                document.getElementById('form-recover-reset').style.display = 'block';
+                const statusEl = document.getElementById('recover-status');
+                statusEl.textContent = data.mensaje || "Si el teléfono está registrado, enviaremos un código de recuperación válido por 15 minutos.";
+                statusEl.style.display = 'block';
+            } catch (error) {
+                alert(error.message || 'No se pudo conectar con el servidor.');
+            }
+        }
+
+        // 4. Restablecer contraseña de barbero con código de 6 dígitos
+        async function restablecerPasswordBarbero(e) {
+            e.preventDefault();
+            const telefono = telefonoRecuperacionPendiente || document.getElementById('recover-phone').value.trim();
+            const codigo = document.getElementById('recover-code').value.trim();
+            const nueva_password = document.getElementById('recover-new-password').value;
+
+            try {
+                const response = await fetch(`${API}/barberos/reset-password`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ telefono, codigo, nueva_password })
+                });
+
+                const data = await leerJsonSeguro(response);
+
+                if (!response.ok) {
+                    throw new Error(data.detail || 'Código inválido o expirado.');
+                }
+
+                document.getElementById('form-recover-reset').reset();
+                document.getElementById('form-recover-request').reset();
+                telefonoRecuperacionPendiente = "";
+                document.getElementById('login-phone').value = telefono;
+                mostrarSeccion('login');
+                alert(data.mensaje || "Contraseña actualizada correctamente. Ya puedes iniciar sesión.");
+            } catch (error) {
+                alert(error.message || 'No se pudo conectar con el servidor.');
+            }
+        }
+    </script>
+</body>
+</html>

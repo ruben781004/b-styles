@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B STYLES - Estadísticas de Usuarios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="BARBERIA.css">
+    <style>
+        .stats-wrapper {
+            width: 100%;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .stats-card {
+            background: rgba(12, 12, 12, 0.92);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+            margin-bottom: 25px;
+        }
+
+        .stats-title {
+            color: #d4af37;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stat-box {
+            background: #0a0a0a;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-number {
+            color: #d4af37;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-back {
+            display: inline-block;
+            background: transparent;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            text-align: center;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .btn-back:hover {
+            background: #d4af37;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="brand-title">B STYLES</h1>
+    </header>
+
+    <main class="stats-wrapper">
+        <div class="stats-card">
+            <h2 class="stats-title">Resumen de Registros</h2>
+            
+            <div class="stats-grid">
+                <!-- Tarjeta Barberos -->
+                <div class="stat-box">
+                    <div id="total-barberos" class="stat-number">-</div>
+                    <div class="stat-label">Barberos Registrados</div>
+                </div>
+
+                <!-- Tarjeta Clientes -->
+                <div class="stat-box">
+                    <div id="total-clientes" class="stat-number">-</div>
+                    <div class="stat-label">Clientes Registrados</div>
+                </div>
+            </div>
+        </div>
+
+        <a href="dashboard_barbero.html" class="btn-back">← Volver al Panel</a>
+    </main>
+
+    <script>
+        const API = 'http://127.0.0.1:8000';
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch(`${API}/api/estadisticas`);
+                if (!response.ok) throw new Error('No se pudieron cargar las estadísticas.');
+
+                const data = await response.json();
+
+                // Actualizar los valores en pantalla
+                document.getElementById('total-barberos').textContent = data.barberos ?? 0;
+                document.getElementById('total-clientes').textContent = data.clientes ?? 0;
+
+            } catch (error) {
+                console.error("Error:", error);
+                document.getElementById('total-barberos').textContent = '⚠️';
+                document.getElementById('total-clientes').textContent = '⚠️';
+            }
+        });
+    </script>
+</body>
+</html>

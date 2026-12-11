@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B STYLES - Panel de Cliente</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="BARBERIA.css">
+    <style>
+        header.bst-header {
+            display: flex !important;
+            align-items: flex-start !important;
+            justify-content: space-between !important;
+            padding: 20px 30px !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+        header.bst-header::before {
+            content: "" !important;
+            width: 110px !important;
+            flex-shrink: 0 !important;
+        }
+        header.bst-header .brand-title {
+            margin: 0 auto !important;
+            text-align: center !important;
+            font-size: 3rem !important;
+        }
+        .header-user-actions {
+            width: 110px !important;
+            flex-shrink: 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            gap: 8px !important;
+            z-index: 9999 !important;
+        }
+        .user-avatar {
+            width: 45px !important;
+            height: 45px !important;
+            border-radius: 50% !important;
+            object-fit: cover !important;
+            border: 2px solid #d4af37 !important;
+            background: rgba(15, 15, 15, 0.9) !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5) !important;
+        }
+        .logout-btn {
+            background: rgba(15, 15, 15, 0.92) !important;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 6px !important;
+            color: #d4af37 !important;
+            font-family: 'Montserrat', sans-serif !important;
+            font-size: 0.72rem !important;
+            font-weight: 700 !important;
+            padding: 5px 9px !important;
+            cursor: pointer !important;
+            white-space: nowrap !important;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6) !important;
+            transition: 0.2s ease;
+        }
+        .logout-btn:hover {
+            background: #d4af37 !important;
+            color: #000000 !important;
+        }
+
+        .dashboard-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .dashboard-container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .welcome-text {
+            color: #d4af37;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .menu-card {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            text-align: center;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        /* RECUADRO OSCURO TRANSLÚCIDO UNIFICADO (145px x 145px) */
+        .icon-box-img {
+            width: 145px !important;
+            height: 145px !important;
+            background: rgba(15, 15, 15, 0.45) !important;
+            border: 1px solid rgba(212, 175, 55, 0.45) !important;
+            border-radius: 24px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin-bottom: 10px !important;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6) !important;
+            backdrop-filter: blur(8px) !important;
+            transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+            overflow: hidden !important;
+        }
+
+        .menu-card:hover .icon-box-img {
+            transform: scale(1.08);
+            border-color: rgba(212, 175, 55, 0.85) !important;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.75), 0 0 12px rgba(212, 175, 55, 0.25) !important;
+        }
+
+        .menu-card:active .icon-box-img {
+            transform: scale(0.97);
+            transition: transform 0.08s ease;
+        }
+
+        /* CONTROL INDIVIDUAL DE TAMAÑO DE ICONOS (recuadro de 145px x 145px) */
+        .icon-box-img .custom-icon {
+            max-width: none !important;
+            max-height: none !important;
+            object-fit: contain !important;
+            transition: filter 0.3s ease, transform 0.25s ease !important;
+        }
+
+        .icon-box-img .custom-icon.icon-online {
+            width: 118px !important;
+            height: 118px !important;
+        }
+
+        .icon-box-img .custom-icon.icon-favoritos {
+            width: 116px !important;
+            height: 116px !important;
+        }
+
+        .icon-box-img .custom-icon.icon-cerca {
+            width: 116px !important;
+            height: 116px !important;
+        }
+
+        .icon-box-img .custom-icon.icon-reservas {
+            width: 112px !important;
+            height: 112px !important;
+        }
+
+        .menu-card:hover .custom-icon {
+            filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.45));
+        }
+
+        .menu-title {
+            color: #d4af37;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+        }
+
+        .bottom-nav-actions {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            width: 100%;
+            margin-top: 15px;
+            padding: 0 5px;
+            box-sizing: border-box;
+        }
+
+        .nav-text-btn {
+            background: none;
+            border: none;
+            color: #d4af37;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: color 0.2s ease, text-shadow 0.2s ease;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+            padding: 0;
+        }
+
+        .nav-text-btn:hover {
+            color: #ffdf6d;
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="bst-header">
+        <h1 class="brand-title">B STYLES</h1>
+        <div class="header-user-actions">
+            <img id="cliente-avatar" src="icono_reservas_cliente.png" alt="Perfil Cliente" class="user-avatar">
+            <button type="button" class="logout-btn" onclick="cerrarSesion()">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main class="dashboard-wrapper">
+        <div class="dashboard-container">
+            
+            <h2 class="welcome-text">HOLA <span id="nombre-cliente">Cliente</span>!</h2>
+
+            <div class="menu-grid">
+                
+                <!-- 1. Barberos Online -->
+                <div class="menu-card" onclick="window.location.href='barberos_online.html'">
+                    <div class="icon-box-img">
+                        <img src="icono-barberos-online.png" alt="Barberos Online" class="custom-icon icon-online">
+                    </div>
+                    <span class="menu-title">Barberos Online</span>
+                </div>
+
+                <!-- 2. Mis Barberos Favoritos -->
+                <div class="menu-card" onclick="window.location.href='favoritos.html'">
+                    <div class="icon-box-img">
+                        <img src="iconos-mis -barberos-favoritos.png" alt="Mis Barberos Favoritos" class="custom-icon icon-favoritos">
+                    </div>
+                    <span class="menu-title">Mis Favoritos</span>
+                </div>
+
+                <!-- 3. Barberías Cerca (Geolocalización) -->
+                <div class="menu-card" onclick="window.location.href='barberias_cerca.html'">
+                    <div class="icon-box-img">
+                        <img src="icono barberias cerca.png" alt="Barberías Cerca" class="custom-icon icon-cerca">
+                    </div>
+                    <span class="menu-title">Barberías Cerca</span>
+                </div>
+
+                <!-- 4. Mis Reservas -->
+                <div class="menu-card" onclick="window.location.href='mis_reservas.html'">
+                    <div class="icon-box-img">
+                        <img src="icono_reservas_cliente.png" alt="Mis Reservas" class="custom-icon icon-reservas">
+                    </div>
+                    <span class="menu-title">Mis Reservas</span>
+                </div>
+
+            </div>
+
+            <div class="bottom-nav-actions">
+                <button type="button" class="nav-text-btn" onclick="volverAlLogin()">← Atrás</button>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const CENTRO_CURITIBA_LAT = -25.4284;
+        const CENTRO_CURITIBA_LON = -49.2733;
+        const CENTRO_CURITIBA_COORD = "-25.4284,-49.2733";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const rawData = localStorage.getItem('cliente_b_styles') || sessionStorage.getItem('cliente_b_styles');
+            if (rawData) {
+                try {
+                    const cliente = JSON.parse(rawData);
+                    if (cliente.nombre) {
+                        document.getElementById('nombre-cliente').textContent = cliente.nombre;
+                    }
+                    const foto = cliente.foto_perfil || localStorage.getItem('cliente_foto');
+                    if (foto) {
+                        document.getElementById('cliente-avatar').src = foto;
+                    }
+                    cliente.direccion = CENTRO_CURITIBA_COORD;
+                    cliente.latitud = CENTRO_CURITIBA_LAT;
+                    cliente.longitud = CENTRO_CURITIBA_LON;
+                    localStorage.setItem('cliente_b_styles', JSON.stringify(cliente));
+                    localStorage.setItem('cliente_direccion', CENTRO_CURITIBA_COORD);
+                    localStorage.setItem('cliente_latitud', String(CENTRO_CURITIBA_LAT));
+                    localStorage.setItem('cliente_longitud', String(CENTRO_CURITIBA_LON));
+                } catch (e) {
+                    console.error("Error al leer la sesión del cliente", e);
+                }
+            }
+        });
+
+        function cerrarSesion() {
+            localStorage.removeItem('cliente_b_styles');
+            localStorage.removeItem('cliente_id');
+            localStorage.removeItem('cliente_nombre');
+            localStorage.removeItem('cliente_foto');
+            localStorage.removeItem('cliente_direccion');
+            localStorage.removeItem('cliente_latitud');
+            localStorage.removeItem('cliente_longitud');
+            sessionStorage.removeItem('cliente_b_styles');
+            window.location.href = 'cliente.html';
+        }
+
+        function volverAlLogin() {
+            window.location.href = 'cliente.html';
+        }
+    </script>
+
+</body>
+</html>

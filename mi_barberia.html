@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B STYLES - Mi Barbería</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="BARBERIA.css">
+    <style>
+        .preview-wrapper {
+            width: 100%;
+            max-width: 780px;
+            margin: 20px auto 40px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+            text-align: left;
+        }
+
+        .preview-card-grid {
+        background: rgba(12, 12, 12, 0.45);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: none;
+        border: 1px solid rgba(212, 175, 55, 0.45);
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+        margin-bottom: 20px;
+        display: grid;
+        grid-template-columns: 290px 1fr;
+        overflow: hidden;
+         }
+
+        @media (max-width: 768px) {
+            .preview-card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .preview-left-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-right: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 30px 25px;
+        }
+
+        @media (max-width: 768px) {
+            .preview-left-col {
+                border-right: none;
+                border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            }
+        }
+
+        .preview-avatar {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #d4af37;
+            margin-bottom: 15px;
+            background: #1a1a1a;
+        }
+
+        .preview-info h2 {
+            color: #d4af37;
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            font-size: 1.25rem;
+            line-height: 1.35;
+        }
+
+        .address-box {
+            width: 100%;
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
+            text-align: center;
+        }
+
+        .preview-right-col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .right-quadrant {
+            padding: 22px 28px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-quadrant:last-child {
+            border-bottom: none;
+        }
+
+        .preview-section-title {
+            color: #d4af37;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .preview-text {
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.88rem;
+            margin: 0;
+            line-height: 1.55;
+        }
+
+        .service-preview-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .service-preview-list li {
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.88rem;
+            padding: 6px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .service-preview-list li:last-child {
+            border-bottom: none;
+        }
+
+        .service-preview-list li span:last-child {
+            color: #d4af37;
+            font-weight: 700;
+        }
+
+        .preview-days-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .day-badge {
+            background: #0a0a0a;
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            color: #d4af37;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .day-badge.inactive {
+            border-color: #2a2a2a;
+            color: #555555;
+            background: #070707;
+        }
+
+        .gallery-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .gallery-preview-grid img {
+            width: 100%;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid #d4af37;
+        }
+
+        .actions-bar {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .btn-action-gold {
+            flex: 1;
+            background: #d4af37;
+            color: #000;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            text-align: center;
+            padding: 13px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-action-gold:hover {
+            opacity: 0.9;
+        }
+
+        .btn-action-outline {
+            flex: 1;
+            background: rgba(12, 12, 12, 0.45);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: #d4af37;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            text-align: center;
+            padding: 13px;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .btn-action-outline:hover {
+            background: #d4af37;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="brand-title">B STYLES</h1>
+    </header>
+
+    <main class="preview-wrapper">
+        <div class="preview-card-grid">
+
+            <!-- RECUADRO 1 (Izquierda): Foto, Nombre y Dirección -->
+            <div class="preview-left-col">
+                <img id="barber-avatar" src="" alt="Foto Barbero" class="preview-avatar" style="display: none;">
+                <div class="preview-info">
+                    <h2 id="barber-name"></h2>
+                </div>
+                <div class="address-box">
+                    <div class="preview-section-title">Dirección</div>
+                    <p id="barber-address" class="preview-text"></p>
+                </div>
+            </div>
+
+            <!-- Columna Derecha con los recuadros divididos -->
+            <div class="preview-right-col">
+
+                <!-- RECUADRO 2: Servicios y Precios -->
+                <div class="right-quadrant">
+                    <div class="preview-section-title">Servicios y Precios</div>
+                    <ul id="barber-services" class="service-preview-list"></ul>
+                </div>
+
+                <!-- RECUADRO 3: Días Laborales -->
+                <div class="right-quadrant">
+                    <div class="preview-section-title">Días Laborales</div>
+                    <div id="barber-days-container" class="preview-days-grid"></div>
+                </div>
+
+                <!-- RECUADRO 4: Horarios Disponibles -->
+                <div class="right-quadrant">
+                    <div class="preview-section-title">Horarios Disponibles</div>
+                    <p id="barber-hours" class="preview-text"></p>
+                </div>
+
+                <!-- RECUADRO 5: Galería (Para verificar si se guardan las fotos) -->
+                <div class="right-quadrant">
+                    <div class="preview-section-title">Galería de Trabajos Guardados</div>
+                    <div id="barber-gallery" class="gallery-preview-grid">
+                        <span style="color: #888; font-size: 0.8rem;">Cargando fotos...</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="actions-bar">
+            <a href="configuracion_barbero.html" class="btn-action-gold">✏️ Modificar Configuración</a>
+            <a href="dashboard_barbero.html" class="btn-action-outline">← Panel Principal</a>
+        </div>
+    </main>
+
+    <script>
+        const API = 'http://127.0.0.1:8000';
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            const barberoData = JSON.parse(sessionStorage.getItem('barbero') || localStorage.getItem('barbero') || '{}');
+
+            if (!barberoData.id) {
+                window.location.href = 'barbero.html';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API}/clientes/barberos/${barberoData.id}/perfil`);
+
+                if (!response.ok) {
+                    sessionStorage.removeItem('barbero');
+                    localStorage.removeItem('barbero');
+                    alert('No se encontró una cuenta activa en la base de datos.');
+                    window.location.href = 'barbero.html';
+                    return;
+                }
+
+                const perfil = await response.json();
+
+                // 1. Nombre y dirección
+                document.getElementById('barber-name').textContent = perfil.nombre || '';
+                document.getElementById('barber-address').textContent = perfil.direccion || 'No especificada';
+
+                if (perfil.foto_perfil) {
+                    const avatar = document.getElementById('barber-avatar');
+                    avatar.src = perfil.foto_perfil;
+                    avatar.style.display = 'block';
+                }
+
+                // 2. Servicios
+                const servicesList = document.getElementById('barber-services');
+                servicesList.innerHTML = '';
+                const listaServicios = Array.isArray(perfil.servicios) && perfil.servicios.length > 0
+                    ? perfil.servicios
+                    : (Array.isArray(perfil.servicios_ofrecidos) ? perfil.servicios_ofrecidos : []);
+
+                if (listaServicios.length > 0) {
+                    listaServicios.forEach((s, index) => {
+                        const nombreServicio = s.nombre || (s.servicio && s.servicio.nombre) || 'Servicio';
+                        const precioNum = Number(s.precio);
+                        const precioTexto = !isNaN(precioNum) ? precioNum.toFixed(2) : '0.00';
+                        const li = document.createElement('li');
+                        li.innerHTML = `<span>${index + 1}. ${nombreServicio}</span> <span>$ ${precioTexto}</span>`;
+                        servicesList.appendChild(li);
+                    });
+                } else {
+                    servicesList.innerHTML = `<li style="color: #888;">No hay servicios configurados.</li>`;
+                }
+
+                // 3. Días laborales
+                const daysContainer = document.getElementById('barber-days-container');
+                daysContainer.innerHTML = '';
+                const diasSemana = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+                const normalizarDia = (texto) =>
+                    (texto || '')
+                        .toString()
+                        .normalize('NFD')
+                        .replace(/[\u0300-\u036f]/g, '')
+                        .trim()
+                        .toLowerCase();
+
+                diasSemana.forEach(nombreDia => {
+                    const encontrado = Array.isArray(perfil.dias_laborales) && perfil.dias_laborales.find(d => {
+                        if (!d) return false;
+                        const etiquetaDia = d.dia ?? d.dia_semana ?? '';
+                        return normalizarDia(etiquetaDia) === normalizarDia(nombreDia) && Boolean(d.activo);
+                    });
+                    const badge = document.createElement('div');
+                    badge.className = `day-badge ${encontrado ? '' : 'inactive'}`;
+                    badge.textContent = nombreDia;
+                    daysContainer.appendChild(badge);
+                });
+
+                // 4. Horarios corregidos
+                const formatearHora = (valor) => {
+                    if (!valor) return '';
+                    const texto = valor.toString().trim();
+                    const match = texto.match(/^(\d{1,2}:\d{2})(?::\d{2})?$/);
+                    return match ? match[1] : texto;
+                };
+
+                const horaInicio = formatearHora(perfil.hora_inicio || (perfil.horario && perfil.horario.inicio) || '');
+                const horaFin = formatearHora(perfil.hora_fin || (perfil.horario && perfil.horario.fin) || '');
+                const almuerzoInicio = formatearHora(perfil.almuerzo_inicio || (perfil.horario && perfil.horario.almuerzo_inicio) || '');
+                const almuerzoFin = formatearHora(perfil.almuerzo_fin || (perfil.horario && perfil.horario.almuerzo_fin) || '');
+
+                const hoursEl = document.getElementById('barber-hours');
+                hoursEl.innerHTML = '';
+
+                if (horaInicio && horaFin) {
+                    const lineaApertura = document.createElement('span');
+                    lineaApertura.textContent = `Apertura: ${horaInicio} - Cierre: ${horaFin}`;
+                    hoursEl.appendChild(lineaApertura);
+
+                    if (almuerzoInicio && almuerzoFin) {
+                        hoursEl.appendChild(document.createElement('br'));
+                        const lineaAlmuerzo = document.createElement('span');
+                        lineaAlmuerzo.textContent = `Almuerzo: ${almuerzoInicio} - ${almuerzoFin}`;
+                        hoursEl.appendChild(lineaAlmuerzo);
+                    }
+                } else {
+                    hoursEl.textContent = 'Horarios no especificados';
+                }
+
+                // 5. Galería (Comprobación visual de fotos guardadas)
+                const galleryContainer = document.getElementById('barber-gallery');
+                galleryContainer.innerHTML = '';
+
+                const resolverSrcImagen = (item) => {
+                    if (!item) return '';
+                    let raw = '';
+                    if (typeof item === 'string') {
+                        raw = item.trim();
+                    } else if (typeof item === 'object') {
+                        raw = (
+                            item.imagen_url ||
+                            item.url ||
+                            item.imagen ||
+                            item.imagen_base64 ||
+                            item.foto ||
+                            item.foto_url ||
+                            item.src ||
+                            item.ruta ||
+                            item.path ||
+                            ''
+                        ).toString().trim();
+                    }
+                    if (!raw) return '';
+                    if (
+                        raw.startsWith('data:image/') ||
+                        raw.startsWith('http://') ||
+                        raw.startsWith('https://') ||
+                        raw.startsWith('/') ||
+                        raw.startsWith('./')
+                    ) {
+                        return raw;
+                    }
+                    return `data:image/jpeg;base64,${raw}`;
+                };
+
+                const listaGaleria = Array.isArray(perfil.galeria_fotos) && perfil.galeria_fotos.length > 0
+                    ? perfil.galeria_fotos
+                    : (Array.isArray(perfil.galeria) ? perfil.galeria : []);
+
+                if (listaGaleria.length > 0) {
+                    listaGaleria.forEach(item => {
+                        const srcFinal = resolverSrcImagen(item);
+                        if (!srcFinal) return;
+                        const img = document.createElement('img');
+                        img.src = srcFinal;
+                        img.alt = 'Trabajo de barbería';
+                        galleryContainer.appendChild(img);
+                    });
+                } else {
+                    galleryContainer.innerHTML = `<span style="color: #888; font-size: 0.8rem;">No hay fotos en la galería.</span>`;
+                }
+
+            } catch (error) {
+                console.error("Error de conexión:", error);
+                alert('Error al conectar con el servidor.');
+            }
+        });
+    </script>
+</body>
+</html>

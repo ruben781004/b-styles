@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B STYLES - Lista de Barberos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="BARBERIA.css">
+    <style>
+        .list-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 25px 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .list-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .list-title {
+            color: #d4af37;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+        }
+
+        .barbers-box {
+            list-style: none;
+            margin: 0 0 22px 0;
+            padding: 18px;
+            background: rgba(15, 15, 15, 0.45);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .barber-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 14px;
+            background: rgba(25, 25, 25, 0.78);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+        }
+
+        .barber-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            color: #ffdf6d;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            text-transform: uppercase;
+        }
+
+        .barber-option input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #d4af37;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .barber-photo {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid #d4af37;
+            background: #141414;
+            flex-shrink: 0;
+        }
+
+        .btn-eliminar-item {
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #d4af37;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .btn-eliminar-item:hover {
+            background: #c0392b;
+            border-color: #c0392b;
+            color: #ffffff;
+        }
+
+        .empty-state-msg {
+            color: #cccccc;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            text-align: center;
+            padding: 16px 8px;
+            margin: 0;
+        }
+
+        .actions-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-ir-favoritos {
+            background: #d4af37;
+            color: #000000;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-ir-favoritos:hover {
+            background: #ffdf6d;
+            transform: scale(1.03);
+        }
+
+        .btn-limpiar-lista {
+            background: rgba(15, 15, 15, 0.85);
+            color: #d4af37;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            border-radius: 10px;
+            padding: 12px 18px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-limpiar-lista:hover {
+            background: #c0392b;
+            border-color: #c0392b;
+            color: #ffffff;
+        }
+
+        .bottom-nav-actions {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            width: 100%;
+            margin-top: 22px;
+            padding: 0 5px;
+            box-sizing: border-box;
+        }
+
+        .nav-text-btn {
+            background: none;
+            border: none;
+            color: #d4af37;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: color 0.2s ease, text-shadow 0.2s ease;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+            padding: 0;
+        }
+
+        .nav-text-btn:hover {
+            color: #ffdf6d;
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <main class="list-wrapper">
+        <div class="list-container">
+            <h1 class="list-title">Lista de Barberos</h1>
+
+            <ul id="lista-casillas-barberos" class="barbers-box">
+                <p class="empty-state-msg">CARGANDO BARBEROS REGISTRADOS...</p>
+            </ul>
+
+            <div class="actions-group">
+                <button type="button" class="btn-ir-favoritos" onclick="pasarAFavoritos()">
+                    Pasar a Mis Favoritos
+                </button>
+                <button type="button" class="btn-limpiar-lista" onclick="eliminarSeleccionadosDeLista()">
+                    Eliminar marcados
+                </button>
+            </div>
+
+            <div class="bottom-nav-actions">
+                <button type="button" class="nav-text-btn" onclick="volverAtras()">← Atrás</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const API = 'http://127.0.0.1:8000';
+        const CLAVE_FAVORITOS = 'b_styles_favoritos_elegidos';
+        let barberosRegistrados = [];
+
+        document.addEventListener('DOMContentLoaded', cargarBarberosRegistrados);
+
+        async function cargarBarberosRegistrados() {
+            const contenedor = document.getElementById('lista-casillas-barberos');
+
+            try {
+                const response = await fetch(`${API}/clientes/barberos`);
+                if (response.ok) {
+                    barberosRegistrados = await response.json();
+                } else {
+                    barberosRegistrados = [];
+                }
+            } catch (err) {
+                console.error('Error al cargar barberos registrados:', err);
+                barberosRegistrados = [];
+            }
+
+            renderizarLista();
+        }
+
+        function renderizarLista() {
+            const contenedor = document.getElementById('lista-casillas-barberos');
+            contenedor.innerHTML = '';
+
+            if (!Array.isArray(barberosRegistrados) || barberosRegistrados.length === 0) {
+                contenedor.innerHTML = '<p class="empty-state-msg">NO HAY BARBEROS REGISTRADOS EN EL SISTEMA.</p>';
+                return;
+            }
+
+            const guardados = JSON.parse(localStorage.getItem(CLAVE_FAVORITOS) || '[]');
+            const idsGuardados = new Set(guardados.map(b => String(b.id)));
+
+            barberosRegistrados.forEach(barbero => {
+                const idBarbero = String(barbero.id);
+                const fotoPerfil = barbero.foto_perfil && barbero.foto_perfil.trim() !== ''
+                    ? barbero.foto_perfil
+                    : 'icono barberias cerca.png';
+
+                const li = document.createElement('li');
+                li.className = 'barber-row';
+
+                const label = document.createElement('label');
+                label.className = 'barber-option';
+
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.value = idBarbero;
+                checkbox.checked = idsGuardados.has(idBarbero);
+
+                const img = document.createElement('img');
+                img.src = fotoPerfil;
+                img.alt = barbero.nombre;
+                img.className = 'barber-photo';
+
+                const texto = document.createElement('span');
+                texto.textContent = barbero.nombre;
+
+                const btnEliminar = document.createElement('button');
+                btnEliminar.type = 'button';
+                btnEliminar.className = 'btn-eliminar-item';
+                btnEliminar.textContent = 'Eliminar';
+                btnEliminar.onclick = () => eliminarBarberoDeLista(idBarbero);
+
+                label.appendChild(checkbox);
+                label.appendChild(img);
+                label.appendChild(texto);
+
+                li.appendChild(label);
+                li.appendChild(btnEliminar);
+                contenedor.appendChild(li);
+            });
+        }
+
+        function eliminarBarberoDeLista(idBarbero) {
+            barberosRegistrados = barberosRegistrados.filter(b => String(b.id) !== String(idBarbero));
+            const guardados = JSON.parse(localStorage.getItem(CLAVE_FAVORITOS) || '[]');
+            const actualizados = guardados.filter(b => String(b.id) !== String(idBarbero));
+            localStorage.setItem(CLAVE_FAVORITOS, JSON.stringify(actualizados));
+            renderizarLista();
+        }
+
+        function eliminarSeleccionadosDeLista() {
+            const checkboxes = document.querySelectorAll('#lista-casillas-barberos input[type="checkbox"]:checked');
+            const idsAEliminar = new Set([...checkboxes].map(cb => String(cb.value)));
+            if (idsAEliminar.size === 0) return;
+
+            barberosRegistrados = barberosRegistrados.filter(b => !idsAEliminar.has(String(b.id)));
+            const guardados = JSON.parse(localStorage.getItem(CLAVE_FAVORITOS) || '[]');
+            const actualizados = guardados.filter(b => !idsAEliminar.has(String(b.id)));
+            localStorage.setItem(CLAVE_FAVORITOS, JSON.stringify(actualizados));
+            renderizarLista();
+        }
+
+        function pasarAFavoritos() {
+            const checkboxes = document.querySelectorAll('#lista-casillas-barberos input[type="checkbox"]:checked');
+            const idsElegidos = new Set([...checkboxes].map(cb => String(cb.value)));
+
+            const seleccionados = barberosRegistrados
+                .filter(b => idsElegidos.has(String(b.id)))
+                .map(b => ({
+                    id: String(b.id),
+                    nombre: b.nombre,
+                    foto_perfil: b.foto_perfil && b.foto_perfil.trim() !== ''
+                        ? b.foto_perfil
+                        : 'icono barberias cerca.png'
+                }));
+
+            localStorage.setItem(CLAVE_FAVORITOS, JSON.stringify(seleccionados));
+            window.location.href = 'favoritos.html';
+        }
+
+        function volverAtras() {
+            window.location.href = 'favoritos.html';
+        }
+    </script>
+
+</body>
+</html>

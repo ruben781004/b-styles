@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B STYLES - Agenda Mensual del Barbero</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="BARBERIA.css">
+    <style>
+        body {
+            background-color: #0b0b0b;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 30px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        header::before {
+            content: "";
+            width: 45px;
+        }
+
+        .brand-title {
+            margin: 0 auto !important;
+            text-align: center;
+            color: #d4af37;
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .close-window-btn {
+            background: none;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14%;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #d4af37;
+            font-size: 1.2rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .close-window-btn:hover {
+            background-color: #d4af37;
+            color: #000000;
+            transform: scale(1.08);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
+        }
+
+        .agenda-main-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            margin: 120px auto 120px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .agenda-header-card {
+            background: rgba(12, 12, 12, 0.45);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+         
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .agenda-title-group h2 {
+            color: #d4af37;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+        }
+
+        .agenda-title-group p {
+            color: #cccccc;
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        .mes-selector-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+        }
+
+        .mes-selector-box select {
+            background: #1a1a1a;
+            color: #d4af37;
+             border: 1px solid rgba(212, 175, 55, 0.45);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .citas-container {
+            background: rgba(12, 12, 12, 0.92);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+            overflow-x: auto;
+            flex: 1;
+        }
+
+        .citas-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .citas-table th {
+            color: #d4af37;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+            padding: 12px 15px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .citas-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            color: #eeeeee;
+        }
+
+        .citas-table tr:hover {
+            background: rgba(212, 175, 55, 0.04);
+        }
+
+        .badge-estado {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 14px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-pendiente {
+            background: rgba(255, 193, 7, 0.15);
+             border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #ffc107;
+        }
+
+        .badge-confirmada {
+            background: rgba(40, 167, 69, 0.15);
+            border: 1px solid rgba(40, 167, 69, 0.55);
+            color: #28a745;
+        }
+
+        .badge-completada {
+            background: rgba(40, 167, 69, 0.15);
+             border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #28a745;
+        }
+
+        .badge-cancelada {
+            background: rgba(220, 53, 69, 0.15);
+             border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #dc3545;
+        }
+
+        .acciones-col {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: stretch;
+        }
+
+        .btn-accion-cita {
+            background: transparent;
+            color: #d4af37;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .btn-accion-cita:hover {
+            background: #d4af37;
+            color: #000;
+        }
+
+        .bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+            
+        }
+
+        .nav-link-gold {
+            color: #d4af37;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="brand-title">B STYLES</h1>
+        <button class="close-window-btn" onclick="cerrarSesionBarbero()" title="Salir">✕</button>
+    </header>
+
+    <main class="agenda-main-wrapper">
+        <div class="agenda-header-card">
+            <div class="agenda-title-group">
+                <h2 id="barbero-nombre-titulo">Agenda Mensual de Citas</h2>
+                <p>Visualiza todas las reservas activas agendadas por los clientes.</p>
+            </div>
+            
+            <div class="mes-selector-box">
+                <label for="filtro-mes">Mes:</label>
+                <select id="filtro-mes" onchange="cargarCitasMes()">
+                    <option value="11">Noviembre 2026</option>
+                    <option value="12">Diciembre 2026</option>
+                    <option value="01">Enero 2027</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="citas-container">
+            <table class="citas-table">
+                <thead>
+                    <tr>
+                        <th>Fecha y Hora</th>
+                        <th>Cliente</th>
+                        <th>Servicios Solicitados</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-citas-body">
+                    <tr>
+                        <td colspan="6" style="text-align: center; color: #888;">Cargando reservas del mes...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="dashboard_barbero.html" class="nav-link-gold">← Volver al Panel del Barbero</a>
+            <button class="nav-link-gold" onclick="cargarCitasMes()">Actualizar Agenda 🔄</button>
+        </div>
+    </main>
+
+    <script>
+        const API = 'http://127.0.0.1:8000';
+        let citasGlobales = [];
+
+        function limpiarCacheReservasViejas() {
+            localStorage.removeItem('alertas_espacios_libres');
+            localStorage.removeItem('reservas');
+            localStorage.removeItem('agenda_reservas');
+            sessionStorage.removeItem('reservas');
+            sessionStorage.removeItem('agenda_reservas');
+        }
+
+        function obtenerBarberoLogueado() {
+            try {
+                const raw = sessionStorage.getItem('barbero') || localStorage.getItem('barbero');
+                if (raw) {
+                    const obj = JSON.parse(raw);
+                    if (obj && obj.id) return obj;
+                }
+            } catch (e) {}
+            const fallbackId = localStorage.getItem('barbero_logueado_id') || '';
+            const fallbackNombre = localStorage.getItem('barbero_logueado_nombre') || '';
+            return { id: fallbackId, nombre: fallbackNombre };
+        }
+
+        function cerrarSesionBarbero() {
+            localStorage.removeItem('barbero');
+            sessionStorage.removeItem('barbero');
+            window.location.href = 'index.html';
+        }
+
+        function esCitaActivaParaAgenda(estadoStr) {
+            const estado = (estadoStr || '').trim().toLowerCase();
+            return estado !== 'cancelada' && estado !== 'cancelado' && estado !== 'rechazada' && estado !== 'rechazado';
+        }
+
+        async function cargarCitasMes() {
+            limpiarCacheReservasViejas();
+
+            const barberoActual = obtenerBarberoLogueado();
+            const barberoId = barberoActual.id;
+            const tbody = document.getElementById('tabla-citas-body');
+            const mesSeleccionado = document.getElementById('filtro-mes').value;
+            const anioFiltro = mesSeleccionado === '01' ? 2027 : 2026;
+
+            if (!barberoId) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #777; padding: 30px;">Inicia sesión como barbero para ver tu agenda.</td></tr>`;
+                return;
+            }
+            
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #aaa;">Buscando reservas del mes...</td></tr>`;
+
+            let citasServidor = [];
+            try {
+                const response = await fetch(`${API}/barberos/${barberoId}/reservas?mes=${parseInt(mesSeleccionado, 10)}&anio=${anioFiltro}`, { cache: 'no-store' });
+                if (response.ok) {
+                    const data = await response.json();
+                    citasServidor = data.map(r => {
+                        const [fechaPart, horaFull] = (r.fecha_hora_inicio || '').split('T');
+                        const nombreServicio = (r.barbero_servicio && r.barbero_servicio.servicio)
+                            ? r.barbero_servicio.servicio.nombre
+                            : 'Servicio';
+                        return {
+                            id: r.id,
+                            barbero_id: r.barbero_id,
+                            fecha: fechaPart || '',
+                            hora: horaFull ? horaFull.slice(0, 5) : '09:00',
+                            cliente_nombre: r.cliente ? r.cliente.nombre : 'Cliente B Styles',
+                            servicios: [nombreServicio],
+                            total: r.precio_cobrado || 0,
+                            estado: (r.estado || 'Confirmada').toLowerCase()
+                        };
+                    });
+                }
+            } catch (err) {
+                console.warn("No se pudo conectar con el servidor.");
+            }
+
+            citasGlobales = citasServidor.filter(cita => esCitaActivaParaAgenda(cita.estado));
+            renderizarCitas(citasGlobales);
+        }
+
+        function renderizarCitas(citas) {
+            const tbody = document.getElementById('tabla-citas-body');
+            tbody.innerHTML = '';
+
+            if (!citas || citas.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #777; padding: 30px;">No hay citas activas reservadas para este mes.</td></tr>`;
+                return;
+            }
+
+            citas.sort((a, b) => new Date(`${a.fecha}T${a.hora}`) - new Date(`${b.fecha}T${b.hora}`));
+
+            citas.forEach(cita => {
+                const estadoNorm = (cita.estado || 'confirmada').toLowerCase();
+                let badgeClass = 'badge-pendiente';
+                if (estadoNorm === 'completada' || estadoNorm === 'completado') {
+                    badgeClass = 'badge-completada';
+                } else if (estadoNorm === 'confirmada' || estadoNorm === 'confirmado') {
+                    badgeClass = 'badge-confirmada';
+                }
+                const serviciosTexto = Array.isArray(cita.servicios) ? cita.servicios.join(', ') : (cita.servicios || 'Servicio');
+                
+                let fechaFormateada = cita.fecha;
+                if (cita.fecha && cita.fecha.includes('-')) {
+                    const [anio, mes, dia] = cita.fecha.split('-');
+                    const fechaObj = new Date(anio, mes - 1, dia);
+                    fechaFormateada = fechaObj.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+                }
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td><strong>${cita.hora} hrs</strong><br><span style="font-size:0.75rem; color:#d4af37; text-transform: capitalize;">📅 ${fechaFormateada}</span></td>
+                        <td>${cita.cliente_nombre}</td>
+                        <td>${serviciosTexto}</td>
+                        <td style="color: #d4af37; font-weight: 700;">R$ ${parseFloat(cita.total || 0).toFixed(2).replace('.', ',')}</td>
+                        <td><span class="badge-estado ${badgeClass}">${cita.estado}</span></td>
+                        <td>
+                            <div class="acciones-col">
+                                <button class="btn-accion-cita" onclick="cambiarEstadoCita(${cita.id}, 'Completada')">Completar</button>
+                                <button class="btn-accion-cita" style="border-color: #dc3545; color: #dc3545;" onclick="cambiarEstadoCita(${cita.id}, 'Cancelada')">Cancelar</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        async function cambiarEstadoCita(reservaId, nuevoEstado) {
+            try {
+                const response = await fetch(`${API}/reservas/${reservaId}/estado`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ estado: nuevoEstado })
+                });
+
+                if (!response.ok) {
+                    throw new Error('No se pudo actualizar el estado en el servidor.');
+                }
+
+                alert(`Cita actualizada a: ${nuevoEstado}`);
+                cargarCitasMes();
+            } catch (e) {
+                alert(e.message || "Error al actualizar la reserva.");
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const barberoActual = obtenerBarberoLogueado();
+            if (barberoActual.nombre) {
+                document.getElementById('barbero-nombre-titulo').textContent = `Agenda Mensual - ${barberoActual.nombre}`;
+            }
+
+            const selectMes = document.getElementById('filtro-mes');
+            const mesActualStr = String(new Date().getMonth() + 1).padStart(2, '0');
+            if (['11', '12', '01'].includes(mesActualStr)) {
+                selectMes.value = mesActualStr;
+            }
+
+            cargarCitasMes();
+        });
+    </script>
+</body>
+</html>

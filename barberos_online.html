@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B STYLES - BARBEROS ONLINE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="BARBERIA.css">
+    <style>
+        body {
+            background-color: #0b0b0b;
+            margin: 0;
+            padding: 0 !important;
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-transform: uppercase !important;
+        }
+
+        /* TÍTULO SIN FRANJA NI FONDO */
+        header {
+            position: static !important;
+            background: none !important;
+            background-color: transparent !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 6px 20px 0 20px !important;
+            width: 100%;
+            box-sizing: border-box;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-title {
+            margin: 0 !important;
+            text-align: center;
+            color: #d4af37;
+            font-size: 1.35rem;
+            font-weight: 700;
+            line-height: 1.2;
+            text-transform: uppercase !important;
+        }
+
+        /* BUSCADOR COMPACTO ARRIBA A LA IZQUIERDA */
+        .top-search-box {
+            position: fixed;
+            top: 8px;
+            left: 20px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(15, 15, 15, 0.78);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 7px;
+            height: 28px;
+            padding: 0 7px;
+            width: 165px;
+            box-sizing: border-box;
+            backdrop-filter: blur(6px);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, width 0.2s ease;
+        }
+
+        .top-search-box:focus-within {
+            width: 195px;
+            border-color: #d4af37;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.35);
+        }
+
+        .top-search-icon {
+            color: #d4af37;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .top-search-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 600;
+            width: 100%;
+            min-width: 0;
+            text-transform: uppercase !important;
+        }
+
+        .top-search-input::placeholder {
+            color: rgba(212, 175, 55, 0.65);
+            font-size: 0.58rem;
+            font-weight: 600;
+        }
+
+        .top-search-clear {
+            background: none;
+            border: none;
+            color: #d4af37;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0 2px;
+            line-height: 1;
+            display: none;
+            flex-shrink: 0;
+        }
+
+        .top-search-clear:hover {
+            color: #ffffff;
+        }
+
+        /* BOTÓN CERRAR FLOTANTE ARRIBA A LA DERECHA */
+        .close-window-btn {
+            position: fixed;
+            top: 8px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(15, 15, 15, 0.75);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #d4af37;
+            font-size: 0.95rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .close-window-btn:hover {
+            background-color: #d4af37;
+            color: #000000;
+            transform: scale(1.08);
+        }
+
+        /* CONTENEDOR GENERAL */
+        .barberos-wrapper {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4px 15px 0 15px;
+            box-sizing: border-box;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            overflow: hidden;
+        }
+
+        .section-header-title {
+            color: #d4af37;
+            font-size: 0.85rem;
+            text-transform: uppercase !important;
+            text-align: center;
+            margin: 0 0 6px 0;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* CUADRÍCULA 3x3 ESTIRADA Y DISTRIBUIDA */
+        .barberos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 12px;
+            justify-content: center;
+            flex: 1;
+            max-height: 94vh;
+            overflow-y: auto;
+            padding: 4px;
+            box-sizing: border-box;
+        }
+
+        .barberos-grid::-webkit-scrollbar {
+            width: 4px;
+        }
+        .barberos-grid::-webkit-scrollbar-track {
+            background: rgba(15, 15, 15, 0.5);
+            border-radius: 3px;
+        }
+        .barberos-grid::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.4);
+            border-radius: 3px;
+        }
+
+        /* TARJETA ESTIRADA CON POSICIONAMIENTO RELATIVO */
+        .barbero-card-item {
+            position: relative;
+            background: rgba(15, 15, 15, 0.45);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+            backdrop-filter: blur(8px);
+            height: 100%;
+        }
+
+        /* ESTRELLAS SIN RECUADRO CON COLUMNA DE CONTEO 100% RECTA */
+        .card-ratings-left {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            z-index: 5;
+        }
+
+        .rating-breakdown-row {
+            display: grid;
+            grid-template-columns: 34px auto;
+            align-items: center;
+            column-gap: 4px;
+            font-size: 0.54rem;
+            font-weight: 700;
+            line-height: 1.15;
+            color: #d4af37;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+        }
+
+        .rating-stars-glyph {
+            letter-spacing: -0.5px;
+            white-space: nowrap;
+            text-align: left;
+        }
+
+        .rating-clients-count {
+            color: #ffffff;
+            white-space: nowrap;
+            text-align: left;
+            font-variant-numeric: tabular-nums;
+            transform: translateX(7px);
+        }
+
+        /* ICONO DE UBICACIÓN EN LA ESQUINA SUPERIOR DERECHA DE LA TARJETA */
+        .card-map-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14%;
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #d4af37;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+            z-index: 5;
+        }
+
+        .card-map-btn:hover {
+            background-color: #d4af37;
+            color: #000000;
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+        }
+
+        /* FOTO DE PERFIL CON ZOOM AL CLICAR */
+        .barbero-avatar-container {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            overflow: hidden;
+            background: #111;
+            margin-bottom: 4px;
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.4);
+            flex-shrink: 0;
+            cursor: zoom-in;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .barbero-avatar-container:hover {
+            transform: scale(1.12);
+            border-color: #d4af37;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+        }
+
+        .barbero-avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* MODAL DE ZOOM PARA FOTO DE PERFIL */
+        #avatar-zoom-modal {
+            display: none;
+            position: fixed;
+            z-index: 10005;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .avatar-zoom-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            max-width: 90vw;
+            max-height: 88vh;
+            animation: zoomInPop 0.2s ease;
+        }
+
+        @keyframes zoomInPop {
+            from {
+                opacity: 0;
+                transform: scale(0.82);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        #avatar-zoom-img {
+            width: min(340px, 76vw);
+            height: min(340px, 76vw);
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #d4af37;
+            box-shadow: 0 0 28px rgba(212, 175, 55, 0.55);
+            background: #111;
+            cursor: zoom-out;
+        }
+
+        #avatar-zoom-nombre {
+            color: #d4af37;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+        }
+
+        .avatar-zoom-close {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: rgba(15, 15, 15, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            border-radius: 14%;
+            width: 34px;
+            height: 34px;
+            color: #d4af37;
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .avatar-zoom-close:hover {
+            background-color: #d4af37;
+            color: #000000;
+            transform: scale(1.08);
+        }
+
+        /* NOMBRE DEL BARBERO */
+        .barbero-name {
+            color: #d4af37;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 4px;
+            text-transform: uppercase !important;
+            letter-spacing: 0.5px;
+        }
+
+        /* CAJA DE SERVICIOS FIJA A 3 SERVICIOS CON SCROLL INTERNO */
+        .barbero-servicios-box {
+            width: 100%;
+            height: 84px;
+            max-height: 84px;
+            background: rgba(10, 10, 10, 0.45);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 5px;
+            padding: 4px 6px;
+            margin-bottom: 4px;
+            box-sizing: border-box;
+            flex: 0 0 84px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .barbero-servicios-box::-webkit-scrollbar {
+            width: 3px;
+        }
+        .barbero-servicios-box::-webkit-scrollbar-track {
+            background: rgba(15, 15, 15, 0.4);
+            border-radius: 3px;
+        }
+        .barbero-servicios-box::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.45);
+            border-radius: 3px;
+        }
+
+        .servicio-checkbox-item {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 50px 32px;
+            align-items: center;
+            column-gap: 4px;
+            padding: 3px 5px;
+            background: rgba(10, 10, 10, 0.45);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .servicio-checkbox-item:hover {
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        .servicio-info-left {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .servicio-checkbox-item input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 11px;
+            height: 11px;
+            background-color: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 2px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            outline: none;
+            flex-shrink: 0;
+        }
+
+        .servicio-checkbox-item input[type="checkbox"]:checked {
+            background-color: #d4af37;
+        }
+
+        .servicio-checkbox-item input[type="checkbox"]:checked::after {
+            content: "✔";
+            color: #000000;
+            font-size: 7px;
+            font-weight: 900;
+        }
+
+        .servicio-label-text {
+            color: #ffffff;
+            font-size: 0.6rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase !important;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .servicio-precio {
+            color: #d4af37;
+            font-weight: 700;
+            font-size: 0.62rem;
+            text-transform: uppercase !important;
+            text-align: right;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+            transform: translateX(-30px);
+        }
+
+        .servicio-duracion {
+            color: #d4af37;
+            font-weight: 700;
+            font-size: 0.62rem;
+            text-transform: lowercase !important;
+            text-align: right;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+            transform: translateX(-10px);
+        }
+
+        /* BARRA DE TOTAL */
+        .total-calculadora-box {
+            width: 100%;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 50px 32px;
+            align-items: center;
+            column-gap: 4px;
+            padding: 2px 4px;
+            background: transparent;
+            border: none;
+            margin-bottom: 4px;
+            box-sizing: border-box;
+            flex-shrink: 0;
+        }
+
+        .total-label {
+            color: #ffffff;
+            font-size: 0.62rem;
+            font-weight: 700;
+            text-transform: uppercase !important;
+            white-space: nowrap;
+            transform: translateX(30px);
+        }
+
+        .total-amount {
+            color: #10ce10;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: lowercase !important;
+            text-align:left;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+            transform: translateX(-35px);
+            text-transform: uppercase !important;
+        }
+
+        .total-duracion {
+            color: #10ce10;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: lowercase !important;
+            text-align: right;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+            transform: translateX(-20px);
+        }
+
+        /* GRUPO DE BOTONES */
+        .barbero-buttons-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: auto;
+            flex-shrink: 0;
+        }
+
+        .btn-galeria-barber {
+            background: transparent;
+            color: #d4af37;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            padding: 3px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.6rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            text-transform: uppercase !important;
+        }
+
+        .btn-galeria-barber:hover {
+            background: rgba(212, 175, 55, 0.15);
+        }
+
+        .btn-agendar-barber {
+            background: #d4af37;
+            color: #000000;
+            border: none;
+            padding: 4px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.65rem;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.2s;
+            text-align: center;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 5px rgba(212, 175, 55, 0.3);
+            text-transform: uppercase !important;
+        }
+
+        .btn-agendar-barber:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        /* BARRA DE NAVEGACIÓN INFERIOR */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1100px;
+            margin: 4px auto 8px auto;
+            padding: 0 4px;
+            box-sizing: border-box;
+            flex-shrink: 0;
+        }
+
+        .nav-link-gold {
+            color: #d4af37;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-decoration: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 2px 0;
+            transition: opacity 0.2s;
+            text-transform: uppercase !important;
+        }
+
+        .nav-link-gold:hover {
+            opacity: 0.8;
+        }
+
+        /* MODAL DE GALERÍA */
+        #gallery-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content-box {
+            background: rgba(15, 15, 15, 0.45);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14px;
+            padding: 20px;
+            width: 90%;
+            max-width: 550px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .btn-cerrar-galeria {
+            background: none;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14%;
+            width: 30px;
+            height: 30px;
+            color: #d4af37;
+            font-weight: 400;
+            font-size: 1.3rem;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-cerrar-galeria:hover {
+            background-color: #d4af37;
+            color: #000000;
+            transform: scale(1.08);
+        }
+        .modal-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .modal-gallery-img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .modal-gallery-img:hover {
+            transform: scale(1.03);
+        }
+
+        /* LIGHTBOX */
+        #image-lightbox-modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        #lightbox-img {
+            width: min(820px, 82vw);
+            height: min(620px, 80vh);
+            max-width: 82vw;
+            max-height: 82vh;
+            border-radius: 14px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+            object-fit: contain;
+            background-color: #0b0b0b;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            background: rgba(15, 15, 15, 0.82);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14%;
+            width: 45px;
+            height: 45px;
+            color: #d4af37;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10002;
+            transition: all 0.2s;
+        }
+
+        .lightbox-close:hover {
+            background-color: #d4af37;
+            color: #000000;
+            transform: scale(1.1);
+        }
+
+        .lightbox-arrow {
+            background: rgba(15, 15, 15, 0.82);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            border-radius: 14%;
+            width: 50px;
+            height: 50px;
+            color: #d4af37;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            z-index: 10002;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+        }
+
+        .lightbox-arrow:hover:not(:disabled) {
+            background-color: #d4af37;
+            color: #000000;
+            transform: scale(1.08);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.7);
+        }
+
+        .lightbox-arrow:disabled {
+            opacity: 0.28;
+            cursor: default;
+        }
+
+        @media (max-width: 650px) {
+            .top-search-box {
+                width: 125px;
+                left: 12px;
+            }
+
+            .top-search-box:focus-within {
+                width: 145px;
+            }
+
+            .close-window-btn {
+                right: 12px;
+            }
+
+            #image-lightbox-modal {
+                gap: 8px;
+                padding: 12px;
+            }
+
+            .lightbox-arrow {
+                width: 38px;
+                height: 38px;
+                font-size: 1.4rem;
+            }
+
+            #lightbox-img {
+                width: min(820px, 72vw);
+                max-width: 72vw;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-search-box" title="BUSCAR BARBERO O SERVICIO">
+        <span class="top-search-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="9" r="6.5"></circle>
+                <line x1="12" y1="15.5" x2="12" y2="22"></line>
+            </svg>
+        </span>
+        <input type="text" id="buscador-barberos" class="top-search-input" placeholder="BUSCAR..." oninput="filtrarBarberos()">
+        <button type="button" id="limpiar-buscador" class="top-search-clear" onclick="limpiarBusqueda()" title="LIMPIAR BÚSQUEDA">✕</button>
+    </div>
+
+    <button class="close-window-btn" onclick="cerrarVentana()" title="CERRAR VENTANA">✕</button>
+
+    <header>
+        <h1 class="brand-title">B STYLES</h1>
+    </header>
+
+    <main class="barberos-wrapper">
+        <h2 class="section-header-title">BARBEROS ONLINE</h2>
+        
+        <div id="barberos-grid-container" class="barberos-grid">
+            <!-- LAS TARJETAS DE LOS BARBEROS REGISTRADOS SE CARGARÁN DINÁMICAMENTE AQUÍ EN FORMATO 3X3 -->
+        </div>
+
+        <div class="bottom-nav">
+            <a href="cliente_dashboard.html" class="nav-link-gold">← VOLVER AL PANEL</a>
+            <button class="nav-link-gold" onclick="history.forward()">ADELANTE →</button>
+        </div>
+    </main>
+
+    <!-- MODAL DE ZOOM DE FOTO DE PERFIL -->
+    <div id="avatar-zoom-modal" onclick="cerrarZoomAvatar()">
+        <div class="avatar-zoom-card" onclick="event.stopPropagation()">
+            <button type="button" class="avatar-zoom-close" onclick="cerrarZoomAvatar()" title="CERRAR ZOOM">✕</button>
+            <img id="avatar-zoom-img" src="" alt="FOTO DE PERFIL AMPLIADA" onclick="cerrarZoomAvatar()" title="HAZ CLIC PARA CERRAR">
+            <div id="avatar-zoom-nombre"></div>
+        </div>
+    </div>
+
+    <!-- MODAL DE GALERÍA -->
+    <div id="gallery-modal" onclick="cerrarModalGaleria()">
+        <div class="modal-content-box" onclick="event.stopPropagation()">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(212, 175, 55, 0.3); padding-bottom: 8px;">
+                <h3 id="modal-barber-title" style="color: #d4af37; margin: 0; font-size: 1rem;">GALERÍA DE TRABAJOS</h3>
+                <button class="btn-cerrar-galeria" onclick="cerrarModalGaleria()">&times;</button>
+            </div>
+            <div id="modal-gallery-container" class="modal-gallery-grid"></div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL CON FLECHAS LATERALES PEGADAS A LA IMAGEN -->
+    <div id="image-lightbox-modal" onclick="cerrarLightbox()">
+        <button class="lightbox-close" type="button" onclick="event.stopPropagation(); cerrarLightbox()" title="CERRAR VISOR">✕</button>
+        <button id="lightbox-prev" class="lightbox-arrow" type="button" onclick="event.stopPropagation(); cambiarImagenLightbox(-1)" title="IMAGEN ANTERIOR">‹</button>
+        <img id="lightbox-img" src="" alt="IMAGEN AMPLIADA" onclick="event.stopPropagation()">
+        <button id="lightbox-next" class="lightbox-arrow" type="button" onclick="event.stopPropagation(); cambiarImagenLightbox(1)" title="IMAGEN SIGUIENTE">›</button>
+    </div>
+
+    <script>
+        const API = 'http://127.0.0.1:8000';
+        const CLAVE_RESENAS_BARBEROS = 'b_styles_resenas_barberos';
+        const CENTRO_CURITIBA_LAT = -25.4284;
+        const CENTRO_CURITIBA_LNG = -49.2733;
+        const CENTRO_CURITIBA_COORD = "-25.4284,-49.2733";
+        let listaBarberosGlobal = [];
+        
+        let galeriaActualBarbero = [];
+        let indiceImagenActual = 0;
+
+        function cerrarVentana() {
+            window.location.href = 'cliente_dashboard.html';
+        }
+
+        function abrirZoomAvatar(index) {
+            const barbero = listaBarberosGlobal[index];
+            if (!barbero) return;
+
+            const fotoPerfil = barbero.foto_perfil && barbero.foto_perfil.trim() !== "" ? barbero.foto_perfil : 'icono barberias cerca.png';
+            const zoomImg = document.getElementById('avatar-zoom-img');
+            const zoomNombre = document.getElementById('avatar-zoom-nombre');
+
+            zoomImg.src = fotoPerfil;
+            zoomImg.alt = `FOTO DE ${barbero.nombre}`;
+            zoomNombre.textContent = barbero.nombre || '';
+
+            document.getElementById('avatar-zoom-modal').style.display = 'flex';
+        }
+
+        function cerrarZoomAvatar() {
+            document.getElementById('avatar-zoom-modal').style.display = 'none';
+        }
+
+        function filtrarBarberos() {
+            const input = document.getElementById('buscador-barberos');
+            const clearBtn = document.getElementById('limpiar-buscador');
+            const termino = (input ? input.value : '').trim().toLowerCase();
+
+            if (clearBtn) {
+                clearBtn.style.display = termino.length > 0 ? 'inline-block' : 'none';
+            }
+
+            if (!termino) {
+                renderizarTarjetasBarberos(listaBarberosGlobal);
+                return;
+            }
+
+            const filtrados = listaBarberosGlobal.filter(barbero => {
+                const nombreBarbero = (barbero.nombre || '').toString().toLowerCase();
+                if (nombreBarbero.includes(termino)) return true;
+
+                const servicios = Array.isArray(barbero.servicios) ? barbero.servicios : [];
+                return servicios.some(serv => {
+                    const nombreServ = (serv.nombre || serv || '').toString().toLowerCase();
+                    return nombreServ.includes(termino);
+                });
+            });
+
+            renderizarTarjetasBarberos(filtrados, termino);
+        }
+
+        function limpiarBusqueda() {
+            const input = document.getElementById('buscador-barberos');
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+            filtrarBarberos();
+        }
+
+        function obtenerConteoEstrellasBarbero(barbero) {
+            const conteo = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+            const idStr = String(barbero.id);
+
+            const desgloseBackend = barbero.estrellas_conteo || barbero.desglose_estrellas;
+            if (desgloseBackend && typeof desgloseBackend === 'object') {
+                for (let n = 1; n <= 5; n++) {
+                    conteo[n] = Number(desgloseBackend[n] ?? desgloseBackend[`estrellas_${n}`] ?? 0) || 0;
+                }
+            }
+
+            const rawResenas = localStorage.getItem(CLAVE_RESENAS_BARBEROS);
+            if (rawResenas) {
+                try {
+                    const resenas = JSON.parse(rawResenas);
+                    const votosBarbero = resenas[idStr];
+                    if (votosBarbero && typeof votosBarbero === 'object') {
+                        Object.values(votosBarbero).forEach(nota => {
+                            const estrellas = Number(nota);
+                            if (estrellas >= 1 && estrellas <= 5) {
+                                conteo[estrellas] += 1;
+                            }
+                        });
+                    }
+                } catch (e) {
+                    console.error('Error al leer reseñas de barberos:', e);
+                }
+            }
+
+            return conteo;
+        }
+
+        function renderizarDesgloseEstrellas(barbero) {
+            const conteo = obtenerConteoEstrellasBarbero(barbero);
+            let filasHtml = '';
+
+            for (let n = 1; n <= 5; n++) {
+                const estrellasTexto = '★'.repeat(n);
+                const cantidadClientes = conteo[n] || 0;
+                filasHtml += `
+                    <div class="rating-breakdown-row" title="${n} estrella${n > 1 ? 's' : ''}: ${cantidadClientes} cliente${cantidadClientes === 1 ? '' : 's'}">
+                        <span class="rating-stars-glyph">${estrellasTexto}</span>
+                        <span class="rating-clients-count">${cantidadClientes}</span>
+                    </div>
+                `;
+            }
+
+            return `<div class="card-ratings-left">${filasHtml}</div>`;
+        }
+
+        function asegurarUbicacionClienteCentroCuritiba() {
+            if (!localStorage.getItem('cliente_latitud')) {
+                localStorage.setItem('cliente_latitud', String(CENTRO_CURITIBA_LAT));
+            }
+            if (!localStorage.getItem('cliente_longitud')) {
+                localStorage.setItem('cliente_longitud', String(CENTRO_CURITIBA_LNG));
+            }
+            if (!localStorage.getItem('cliente_direccion')) {
+                localStorage.setItem('cliente_direccion', CENTRO_CURITIBA_COORD);
+            }
+        }
+
+        function abrirMapaUbicacion(index) {
+            asegurarUbicacionClienteCentroCuritiba();
+            const barbero = listaBarberosGlobal[index];
+            if (barbero) {
+                const idStr = String(barbero.id ?? '');
+                localStorage.setItem('mapa_barbero_enfocado_id', idStr);
+                localStorage.setItem('mapa_barbero_enfocado', JSON.stringify(barbero));
+                localStorage.setItem('barbero_seleccionado_id', idStr);
+                localStorage.setItem('barbero_seleccionado_nombre', barbero.nombre || '');
+                localStorage.setItem('barberia_direccion_seleccionada', barbero.direccion || '');
+                if (barbero.lat != null) localStorage.setItem('barbero_seleccionado_lat', String(barbero.lat));
+                if (barbero.lng != null) localStorage.setItem('barbero_seleccionado_lng', String(barbero.lng));
+                window.location.href = `mapa_barberia.html?barbero_id=${encodeURIComponent(idStr)}`;
+                return;
+            }
+            window.location.href = 'mapa_barberia.html';
+        }
+
+        function formatearReaisDerecha(valor) {
+            const num = parseFloat(valor) || 0;
+            return `${num.toFixed(2).replace('.', ',')} R$`;
+        }
+
+        function formatearDuracionTotal(minutos) {
+            const totalMin = parseInt(minutos, 10) || 0;
+            if (totalMin > 59) {
+                const horas = Math.floor(totalMin / 60);
+                const restoMin = totalMin % 60;
+                return `${horas}h:${restoMin}`;
+            }
+            return `${totalMin} MIN`;
+        }
+
+        function agendarCitaBarbero(index) {
+            const barbero = listaBarberosGlobal[index];
+            if (!barbero) return;
+
+            const totalSpan = document.getElementById(`total-barbero-${index}`);
+            const cardElement = totalSpan ? totalSpan.closest('.barbero-card-item') : null;
+            const marcados = cardElement ? Array.from(cardElement.querySelectorAll('input[type="checkbox"]:checked')) : [];
+
+            if (marcados.length === 0) {
+                alert('POR FAVOR, SELECCIONA AL MENOS UN SERVICIO ANTES DE AGENDAR LA CITA.');
+                return;
+            }
+
+            localStorage.setItem('barbero_seleccionado_id', barbero.id);
+            localStorage.setItem('barbero_seleccionado_nombre', barbero.nombre);
+            localStorage.setItem('barberia_direccion_seleccionada', barbero.direccion || '');
+
+            const nombresServicios = [];
+            const serviciosDetallados = [];
+            let totalSeleccionado = 0;
+
+            marcados.forEach(cb => {
+                const precio = parseFloat(cb.getAttribute('data-precio')) || 0;
+                const duracion = parseInt(cb.getAttribute('data-duracion'), 10) || 30;
+                const servId = cb.getAttribute('data-id') || null;
+                nombresServicios.push(cb.value);
+                serviciosDetallados.push({
+                    id: servId,
+                    nombre: cb.value,
+                    precio,
+                    duracion_minutos: duracion
+                });
+                totalSeleccionado += precio;
+            });
+
+            localStorage.setItem('servicios_seleccionados', JSON.stringify(nombresServicios));
+            localStorage.setItem('servicios_detallados_seleccionados', JSON.stringify(serviciosDetallados));
+            localStorage.setItem('total_seleccionado', String(totalSeleccionado));
+
+            window.location.href = 'reservas_cliente.html';
+        }
+
+        function renderizarTarjetasBarberos(barberosAMostrar, terminoBusqueda = '') {
+            const container = document.getElementById('barberos-grid-container');
+            container.innerHTML = '';
+
+            if (!barberosAMostrar || barberosAMostrar.length === 0) {
+                const msg = terminoBusqueda
+                    ? `NO SE ENCONTRARON BARBEROS PARA "${terminoBusqueda.toUpperCase()}".`
+                    : 'NO HAY NINGÚN BARBERO REGISTRADO EN EL SISTEMA TODAVÍA.';
+                container.innerHTML = `<p style="color: #bbb; text-align: center; grid-column: 1/-1;">${msg}</p>`;
+                return;
+            }
+
+            barberosAMostrar.forEach((barbero) => {
+                const index = listaBarberosGlobal.findIndex(b => String(b.id) === String(barbero.id));
+                const idxReal = index >= 0 ? index : 0;
+
+                const card = document.createElement('div');
+                card.className = 'barbero-card-item';
+
+                const fotoPerfil = barbero.foto_perfil && barbero.foto_perfil.trim() !== "" ? barbero.foto_perfil : 'icono barberias cerca.png';
+                const ratingsLeftHtml = renderizarDesgloseEstrellas(barbero);
+
+                let serviciosHtml = '';
+                const serviciosBarber = barbero.servicios || [];
+
+                if (serviciosBarber.length === 0) {
+                    serviciosHtml = `<p style="color: #888; font-size: 0.6rem; text-align: center; margin: 2px 0;">SIN SERVICIOS.</p>`;
+                } else {
+                    serviciosBarber.forEach((serv, sIndex) => {
+                        const nombreServ = (serv.nombre || serv).toString().toUpperCase();
+                        const precioNum = serv.precio ? parseFloat(serv.precio) : 0;
+                        const servId = serv.id || '';
+                        const duracionMin = parseInt(serv.duracion_minutos ?? serv.duracion, 10) || 30;
+                        const precioServText = serv.precio ? formatearReaisDerecha(precioNum) : "";
+                        
+                        serviciosHtml += `
+                            <div class="servicio-checkbox-item" onclick="toggleCheckbox('serv-${idxReal}-${sIndex}', ${idxReal})">
+                                <div class="servicio-info-left">
+                                    <input type="checkbox" id="serv-${idxReal}-${sIndex}" value="${nombreServ}" data-id="${servId}" data-precio="${precioNum}" data-duracion="${duracionMin}" onclick="event.stopPropagation(); actualizarTotal(${idxReal})">
+                                    <span class="servicio-label-text">${nombreServ}</span>
+                                </div>
+                                <span class="servicio-precio">${precioServText}</span>
+                                <span class="servicio-duracion">${duracionMin} MIN</span>
+                            </div>
+                        `;
+                    });
+                }
+
+                card.innerHTML = `
+                    ${ratingsLeftHtml}
+
+                    <button class="card-map-btn" onclick="abrirMapaUbicacion(${idxReal})" title="VER UBICACIÓN EN EL MAPA">
+                        <svg width="12" height="12" viewBox="0 0 384 512" style="fill: currentColor;">
+                            <path d="M172.268 501.67C26.97 291.031 0 269.413 0 192 0 85.961 85.961 0 192 0s192 85.961 192 192c0 77.413-26.97 99.031-172.268 309.67-9.535 13.774-29.93 13.773-39.464 0zM192 272c44.183 0 80-35.817 80-80s-35.817-80-80-80-80 35.817-80 80 35.817 80 80 80z"/>
+                        </svg>
+                    </button>
+
+                    <div class="barbero-avatar-container" onclick="abrirZoomAvatar(${idxReal})" title="HAZ CLIC PARA HACER ZOOM">
+                        <img src="${fotoPerfil}" alt="${barbero.nombre}" class="barbero-avatar-img">
+                    </div>
+                    <div class="barbero-name">${barbero.nombre}</div>
+                    
+                    <div class="barbero-servicios-box">
+                        ${serviciosHtml}
+                    </div>
+
+                    <div class="total-calculadora-box">
+                        <span class="total-label">TOTAL A PAGAR:</span>
+                        <span id="total-barbero-${idxReal}" class="total-amount">0,00 R$</span>
+                        <span id="duracion-total-barbero-${idxReal}" class="total-duracion">0 MIN</span>
+                    </div>
+
+                    <div class="barbero-buttons-group">
+                        <button class="btn-galeria-barber" onclick="abrirGaleriaBarbero(${idxReal})">VER GALERÍA</button>
+                        <button class="btn-agendar-barber" onclick="agendarCitaBarbero(${idxReal})">AGENDAR CITA</button>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        async function cargarBarberosReales() {
+            const container = document.getElementById('barberos-grid-container');
+            container.innerHTML = '<p style="color: #ccc; text-align: center; grid-column: 1/-1;">CARGANDO BARBEROS REGISTRADOS...</p>';
+
+            try {
+                const response = await fetch(`${API}/clientes/barberos`);
+                if (response.ok) {
+                    listaBarberosGlobal = await response.json();
+                } else {
+                    listaBarberosGlobal = [];
+                }
+            } catch (err) {
+                console.error("Error de conexión con la API:", err);
+                listaBarberosGlobal = [];
+            }
+
+            renderizarTarjetasBarberos(listaBarberosGlobal);
+        }
+
+        function toggleCheckbox(id, cardIndex) {
+            const checkbox = document.getElementById(id);
+            if (checkbox) {
+                checkbox.checked = !checkbox.checked;
+                actualizarTotal(cardIndex);
+            }
+        }
+
+        function actualizarTotal(cardIndex) {
+            const totalSpan = document.getElementById(`total-barbero-${cardIndex}`);
+            const duracionSpan = document.getElementById(`duracion-total-barbero-${cardIndex}`);
+            if (!totalSpan) return;
+            const cardElement = totalSpan.closest('.barbero-card-item');
+            if (!cardElement) return;
+
+            const checkboxes = cardElement.querySelectorAll('input[type="checkbox"]');
+            let sumaTotal = 0;
+            let duracionTotal = 0;
+
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    sumaTotal += parseFloat(cb.getAttribute('data-precio')) || 0;
+                    duracionTotal += parseInt(cb.getAttribute('data-duracion'), 10) || 0;
+                }
+            });
+
+            totalSpan.textContent = formatearReaisDerecha(sumaTotal);
+            if (duracionSpan) {
+                duracionSpan.textContent = formatearDuracionTotal(duracionTotal);
+            }
+        }
+
+        function abrirGaleriaBarbero(index) {
+            const barbero = listaBarberosGlobal[index];
+            document.getElementById('modal-barber-title').textContent = `GALERÍA DE ${barbero.nombre}`;
+            const gridContainer = document.getElementById('modal-gallery-container');
+            gridContainer.innerHTML = '';
+
+            galeriaActualBarbero = barbero.galeria || [];
+
+            if (galeriaActualBarbero.length === 0) {
+                gridContainer.innerHTML = `<p style="color: #bbb; grid-column: 1/-1; text-align: center;">ESTE BARBERO NO TIENE FOTOS CARGADAS.</p>`;
+            } else {
+                galeriaActualBarbero.forEach((foto, fotoIndex) => {
+                    gridContainer.innerHTML += `<img src="${foto}" alt="TRABAJO" class="modal-gallery-img" onclick="abrirLightbox(${fotoIndex})" title="HAZ CLIC PARA AMPLIAR">`;
+                });
+            }
+
+            document.getElementById('gallery-modal').style.display = 'flex';
+        }
+
+        function cerrarModalGaleria() {
+            document.getElementById('gallery-modal').style.display = 'none';
+        }
+
+        function actualizarBotonesLightbox() {
+            const prevBtn = document.getElementById('lightbox-prev');
+            const nextBtn = document.getElementById('lightbox-next');
+            const tieneMultiples = galeriaActualBarbero.length > 1;
+            if (prevBtn) prevBtn.disabled = !tieneMultiples;
+            if (nextBtn) nextBtn.disabled = !tieneMultiples;
+        }
+
+        function abrirLightbox(fotoIndex) {
+            indiceImagenActual = fotoIndex;
+            actualizarImagenLightbox();
+            actualizarBotonesLightbox();
+            document.getElementById('image-lightbox-modal').style.display = 'flex';
+        }
+
+        function cerrarLightbox() {
+            document.getElementById('image-lightbox-modal').style.display = 'none';
+        }
+
+        function cambiarImagenLightbox(direccion) {
+            if (galeriaActualBarbero.length <= 1) return;
+            indiceImagenActual = (indiceImagenActual + direccion + galeriaActualBarbero.length) % galeriaActualBarbero.length;
+            actualizarImagenLightbox();
+        }
+
+        function actualizarImagenLightbox() {
+            const lightboxImg = document.getElementById('lightbox-img');
+            if (galeriaActualBarbero.length > 0) {
+                lightboxImg.src = galeriaActualBarbero[indiceImagenActual];
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', cargarBarberosReales);
+    </script>
+
+</body>
+</html>

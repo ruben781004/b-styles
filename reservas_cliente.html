@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B STYLES - Reservar Cita (Cliente)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="BARBERIA.css">
+    <style>
+        body {
+            background-color: #0b0b0b;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 30px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        header::before {
+            content: "";
+            width: 45px;
+        }
+
+        .brand-title {
+            margin: 0 auto !important;
+            text-align: center;
+            color: #d4af37;
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .close-window-btn {
+            background: none;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14%;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #d4af37;
+            font-size: 1.2rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .close-window-btn:hover {
+            background-color: #d4af37;
+            color: #000000;
+            transform: scale(1.08);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
+        }
+
+        .reserva-wrapper {
+            width: 100%;
+            max-width: 900px;
+            margin: 110px auto 110px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .reserva-card {
+            background: rgba(12, 12, 12, 0.45);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+        }
+
+        .reserva-card h3 {
+            color: #d4af37;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            margin: 0 0 15px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 8px;
+        }
+
+        .dias-semana-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn-dia-semana {
+            background: rgba(20, 20, 20, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #ffffff;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .btn-dia-semana:hover, .btn-dia-semana.selected {
+            background: #d4af37;
+            color: #000000;
+            border-color: #d4af37;
+            font-weight: 700;
+        }
+
+        .fechas-mes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+        }
+
+        .btn-fecha-item {
+            background: rgba(18, 18, 18, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #d4af37;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-align: center;
+            text-transform: capitalize;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .icono-fecha-cita {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            flex-shrink: 0;
+             transform: translateY(4px);
+               transform: translateX(4px);
+        }
+
+        .btn-fecha-item:hover, .btn-fecha-item.selected {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .horarios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: 10px;
+        }
+
+        .btn-horario-item {
+            background: rgba(15, 15, 15, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .btn-horario-item:hover:not(:disabled), .btn-horario-item.selected {
+            border-color: #d4af37;
+            background: #d4af37;
+            color: #000000;
+        }
+
+        .btn-horario-item:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            border-color: rgba(255, 255, 255, 0.1);
+            text-decoration: line-through;
+        }
+
+        .resumen-seleccion-box {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px dashed #d4af37;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .btn-confirmar-cita {
+            width: 100%;
+            background: #d4af37;
+            color: #000000;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: opacity 0.2s;
+            margin-top: 20px;
+        }
+
+        .btn-confirmar-cita:hover:not(:disabled) {
+            opacity: 0.9;
+        }
+
+        .btn-confirmar-cita:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .nav-link-gold {
+            color: #d4af37;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="brand-title">B STYLES</h1>
+        <button class="close-window-btn" onclick="window.location.href='barberos_online.html'" title="Regresar">✕</button>
+    </header>
+
+    <main class="reserva-wrapper">
+        <div class="reserva-card">
+            <h2 id="titulo-barbero-reserva" style="color: #d4af37; font-size: 1.2rem; margin-top: 0;">Agendando con: Barbero</h2>
+            <p id="resumen-servicios" style="color: #bbb; font-size: 0.85rem; margin-bottom: 8px;">Servicios seleccionados: Ninguno</p>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(212, 175, 55, 0.25); padding-top: 8px; margin-top: 5px;">
+                <span style="color: #ffffff; font-weight: 700; font-size: 0.85rem;">Total a Pagar:</span>
+                <span id="total-pagar-header" style="color: #d4af37; font-weight: 700; font-size: 1rem;">R$ 0,00</span>
+            </div>
+        </div>
+
+        <div class="reserva-card">
+            <h3>Paso 1: Elige un día de la semana</h3>
+            <div class="dias-semana-grid">
+                <button class="btn-dia-semana" onclick="seleccionarDiaSemana(1, 'Lunes', this)">Lunes</button>
+                <button class="btn-dia-semana" onclick="seleccionarDiaSemana(2, 'Martes', this)">Martes</button>
+                <button class="btn-dia-semana" onclick="seleccionarDiaSemana(3, 'Miércoles', this)">Miércoles</button>
+                <button class="btn-dia-semana" onclick="seleccionarDiaSemana(4, 'Jueves', this)">Jueves</button>
+                <button class="btn-dia-semana" onclick="seleccionarDiaSemana(5, 'Viernes', this)">Viernes</button>
+                <button class="btn-dia-semana" onclick="seleccionarDiaSemana(6, 'Sábado', this)">Sábado</button>
+            </div>
+        </div>
+
+        <div class="reserva-card" id="seccion-fechas-mes" style="display: none;">
+            <h3 id="titulo-fechas-mes">Paso 2: Selecciona la fecha exacta</h3>
+            <div id="contenedor-fechas-mes" class="fechas-mes-grid"></div>
+        </div>
+
+        <div class="reserva-card" id="seccion-horarios" style="display: none;">
+            <h3 id="titulo-horarios">Paso 3: Selecciona el horario disponible</h3>
+            <div id="contenedor-horarios" class="horarios-grid"></div>
+
+            <div class="resumen-seleccion-box" id="caja-resumen-final" style="display: none;">
+                <strong style="color: #d4af37;">Resumen de tu reserva:</strong>
+                <p id="texto-resumen-final" style="margin: 5px 0 0 0; color: #fff;"></p>
+                <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+                    <label for="metodo-pago-reserva" style="color: #d4af37; font-size: 0.82rem; font-weight: 700;">Método de pago:</label>
+                    <select id="metodo-pago-reserva" onchange="alternarCampoCpfPago()" style="background: rgba(15, 15, 15, 0.95); color: #fff; border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 6px; padding: 8px 10px; font-family: 'Montserrat', sans-serif;">
+                        <option value="pix">PIX (QR / Copia y pega)</option>
+                        <option value="checkout">Checkout Pro (Tarjeta / Mercado Pago)</option>
+                    </select>
+                </div>
+                <div id="campo-cpf-pago" style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px;">
+                    <label for="cpf-pago-reserva" style="color: #d4af37; font-size: 0.82rem; font-weight: 700;">CPF del cliente (opcional para PIX):</label>
+                    <input type="text" id="cpf-pago-reserva" placeholder="11 dígitos sin puntos ni guiones" maxlength="14" style="background: rgba(15, 15, 15, 0.95); color: #fff; border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 6px; padding: 8px 10px; font-family: 'Montserrat', sans-serif;">
+                </div>
+            </div>
+
+            <button id="btn-reservar" class="btn-confirmar-cita" style="display: none;" onclick="confirmarReservaCliente()">Confirmar y Agendar Cita</button>
+
+            <div class="resumen-seleccion-box" id="caja-pago-iniciado" style="display: none; margin-top: 16px;">
+                <strong style="color: #d4af37;">Pago iniciado en Mercado Pago:</strong>
+                <p id="estado-pago-texto" style="margin: 6px 0 0 0; color: #fff;"></p>
+                <div id="bloque-codigo-pix" style="display: none; margin-top: 10px;">
+                    <div style="color: #d4af37; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">Código PIX:</div>
+                    <div id="codigo-pix-valor" style="background: rgba(10, 10, 10, 0.9); border: 1px dashed rgba(212, 175, 55, 0.45); border-radius: 6px; padding: 10px; font-size: 0.78rem; word-break: break-all;"></div>
+                    <button type="button" class="btn-horario-item" style="margin-top: 8px;" onclick="copiarCodigoPixReserva()">Copiar código PIX</button>
+                </div>
+                <div id="bloque-link-checkout" style="display: none; margin-top: 10px;">
+                    <a id="link-checkout-mp" href="#" target="_blank" rel="noopener noreferrer" class="nav-link-gold">Abrir Checkout de Mercado Pago →</a>
+                </div>
+                <div style="margin-top: 12px;">
+                    <button type="button" class="btn-horario-item" onclick="window.location.href='mis_reservas.html'">Ir a mis reservas</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="barberos_online.html" class="nav-link-gold">← Volver a Barberos</a>
+        </div>
+    </main>
+    <script>
+        const API = 'http://127.0.0.1:8000';
+        const DIAS_VENTANA = 30;
+
+        let barberoId = localStorage.getItem('barbero_seleccionado_id') || '';
+        let barberoNombre = localStorage.getItem('barbero_seleccionado_nombre') || 'Barbero';
+        let barberoDireccion = localStorage.getItem('barberia_direccion_seleccionada') || '';
+        let serviciosSeleccionados = JSON.parse(localStorage.getItem('servicios_seleccionados') || '[]');
+        let serviciosDetallados = JSON.parse(localStorage.getItem('servicios_detallados_seleccionados') || '[]');
+
+        let fechaExactaSeleccionada = '';
+        let horaSeleccionada = '';
+        let totalCalculado = parseFloat(localStorage.getItem('total_seleccionado') || '0');
+        let perfilBarberoActual = null;
+        let reservasBarberoActual = [];
+        let intervaloEstadoPago = null;
+        let enviandoReserva = false;
+
+        async function parsearRespuestaSegura(response) {
+            const texto = await response.text();
+            if (!texto) return {};
+            try {
+                return JSON.parse(texto);
+            } catch (_) {
+                return { detail: texto };
+            }
+        }
+
+        async function refrescarReservasBarbero() {
+            if (!barberoId) return;
+            try {
+                const resReservas = await fetch(`${API}/barberos/${barberoId}/reservas`, { cache: 'no-store' });
+                if (resReservas.ok) {
+                    reservasBarberoActual = await resReservas.json();
+                }
+            } catch (_) {}
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            document.getElementById('titulo-barbero-reserva').textContent = `Agendando con: ${barberoNombre}`;
+
+            if (serviciosSeleccionados.length > 0) {
+                document.getElementById('resumen-servicios').textContent = `Servicios seleccionados: ${serviciosSeleccionados.join(', ')}`;
+                if (totalCalculado <= 0) {
+                    totalCalculado = serviciosDetallados.reduce((acc, s) => acc + (parseFloat(s.precio) || 0), 0);
+                }
+            }
+
+            document.getElementById('total-pagar-header').textContent = `R$ ${totalCalculado.toFixed(2).replace('.', ',')}`;
+
+            if (!barberoId) return;
+
+            try {
+                const [resPerfil, resReservas] = await Promise.all([
+                    fetch(`${API}/clientes/barberos/${barberoId}/perfil`),
+                    fetch(`${API}/barberos/${barberoId}/reservas`, { cache: 'no-store' })
+                ]);
+
+                if (resPerfil.ok) {
+                    perfilBarberoActual = await resPerfil.json();
+                    if (!barberoDireccion && perfilBarberoActual.direccion) {
+                        barberoDireccion = perfilBarberoActual.direccion;
+                    }
+                    if (serviciosDetallados.length === 0 && Array.isArray(perfilBarberoActual.servicios)) {
+                        serviciosDetallados = perfilBarberoActual.servicios.filter(s => serviciosSeleccionados.includes(s.nombre));
+                    }
+                }
+
+                if (resReservas.ok) {
+                    reservasBarberoActual = await resReservas.json();
+                }
+            } catch (e) {
+                console.warn("No se pudo obtener perfil o reservas del barbero en línea.");
+            }
+        });
+
+        function formatearFechaLocalISO(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function pluralizarDiaSemana(nombreDia) {
+            const diasSinCambio = ['lunes', 'martes', 'miércoles', 'miercoles', 'jueves', 'viernes'];
+            const limpio = nombreDia.trim().toLowerCase();
+
+            if (diasSinCambio.includes(limpio)) {
+                return nombreDia;
+            }
+            if (limpio === 'sábado' || limpio === 'sabado') {
+                return 'Sábados';
+            }
+            if (limpio === 'domingo') {
+                return 'Domingos';
+            }
+            return nombreDia;
+        }
+
+        function seleccionarDiaSemana(numDia, nombreDia, btnElement) {
+            fechaExactaSeleccionada = '';
+            horaSeleccionada = '';
+
+            document.getElementById('seccion-horarios').style.display = 'none';
+            document.getElementById('caja-resumen-final').style.display = 'none';
+            document.getElementById('btn-reservar').style.display = 'none';
+
+            document.querySelectorAll('.btn-dia-semana').forEach(b => b.classList.remove('selected'));
+            if (btnElement) {
+                btnElement.classList.add('selected');
+            }
+
+            const etiquetaDias = pluralizarDiaSemana(nombreDia);
+            document.getElementById('titulo-fechas-mes').textContent = `Paso 2: Fechas disponibles para los ${etiquetaDias} (próximos ${DIAS_VENTANA} días)`;
+
+            const contenedorFechas = document.getElementById('contenedor-fechas-mes');
+            contenedorFechas.innerHTML = '';
+
+            const hoy = new Date();
+            const fechaInicio = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+            const fechaFin = new Date(fechaInicio);
+            fechaFin.setDate(fechaFin.getDate() + DIAS_VENTANA);
+
+            const fechasEncontradas = [];
+            const dateCursor = new Date(fechaInicio);
+
+            while (dateCursor <= fechaFin) {
+                if (dateCursor.getDay() === numDia) {
+                    fechasEncontradas.push(new Date(dateCursor));
+                }
+                dateCursor.setDate(dateCursor.getDate() + 1);
+            }
+
+            if (fechasEncontradas.length === 0) {
+                contenedorFechas.innerHTML = `<p style="color: #aaa; grid-column: 1/-1;">No hay ${etiquetaDias.toLowerCase()} disponibles en los próximos ${DIAS_VENTANA} días.</p>`;
+            } else {
+                fechasEncontradas.forEach(fecha => {
+                    const formatoIso = formatearFechaLocalISO(fecha);
+                    const opciones = { weekday: 'long', day: 'numeric', month: 'long' };
+                    const textoLegible = fecha.toLocaleDateString('es-ES', opciones);
+
+                    const btn = document.createElement('button');
+                    btn.className = 'btn-fecha-item';
+                    btn.innerHTML = `<img src="icono_reservas_cliente.png" alt="Cita" class="icono-fecha-cita"> ${textoLegible}`;
+                    btn.onclick = () => seleccionarFechaExacta(formatoIso, btn);
+                    contenedorFechas.appendChild(btn);
+                });
+            }
+
+            document.getElementById('seccion-fechas-mes').style.display = 'block';
+        }
+
+        function obtenerDuracionServicioMinutos() {
+            const primerServicio = serviciosDetallados[0] || (perfilBarberoActual && perfilBarberoActual.servicios && perfilBarberoActual.servicios[0]);
+            const dur = primerServicio && primerServicio.duracion_minutos ? parseInt(primerServicio.duracion_minutos, 10) : 30;
+            return dur > 0 ? dur : 30;
+        }
+
+        function estaHoraOcupada(isoDate, horaStr) {
+            const [h, m] = horaStr.split(':').map(Number);
+            const inicioSlot = new Date(`${isoDate}T${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:00`);
+            const duracionMin = obtenerDuracionServicioMinutos();
+            const finSlot = new Date(inicioSlot.getTime() + duracionMin * 60000);
+
+            const estadosInactivos = ['cancelada', 'cancelado', 'rechazada', 'rechazado'];
+
+            return reservasBarberoActual.some(r => {
+                if (!r || estadosInactivos.includes((r.estado || '').trim().toLowerCase())) {
+                    return false;
+                }
+                const iniReserva = new Date(r.fecha_hora_inicio);
+                const finReserva = new Date(r.fecha_hora_fin);
+                return iniReserva < finSlot && finReserva > inicioSlot;
+            });
+        }
+
+        function generarHorasDisponibles() {
+            const inicioStr = (perfilBarberoActual && perfilBarberoActual.horario && perfilBarberoActual.horario.inicio) || '09:00';
+            const finStr = (perfilBarberoActual && perfilBarberoActual.horario && perfilBarberoActual.horario.fin) || '19:00';
+            const almIni = perfilBarberoActual && perfilBarberoActual.horario ? perfilBarberoActual.horario.almuerzo_inicio : null;
+            const almFin = perfilBarberoActual && perfilBarberoActual.horario ? perfilBarberoActual.horario.almuerzo_fin : null;
+
+            const toMin = (hhmm) => {
+                const [h, m] = hhmm.split(':').map(Number);
+                return h * 60 + m;
+            };
+
+            const startMin = toMin(inicioStr);
+            const endMin = toMin(finStr);
+            const lunchStart = almIni ? toMin(almIni) : null;
+            const lunchEnd = almFin ? toMin(almFin) : null;
+            const duracionMin = obtenerDuracionServicioMinutos();
+
+            const slots = [];
+            for (let t = startMin; t + duracionMin <= endMin; t += 60) {
+                if (lunchStart !== null && lunchEnd !== null && t >= lunchStart && t < lunchEnd) {
+                    continue;
+                }
+                const hh = String(Math.floor(t / 60)).padStart(2, '0');
+                const mm = String(t % 60).padStart(2, '0');
+                slots.push(`${hh}:${mm}`);
+            }
+
+            return slots;
+        }
+
+        function renderizarGridHorarios(isoDate) {
+            const contenedorHorarios = document.getElementById('contenedor-horarios');
+            contenedorHorarios.innerHTML = '';
+
+            const horariosDisponibles = generarHorasDisponibles();
+
+            if (horariosDisponibles.length === 0) {
+                contenedorHorarios.innerHTML = `<p style="color: #aaa; grid-column: 1/-1;">No hay horarios disponibles para esta fecha.</p>`;
+            } else {
+                horariosDisponibles.forEach(hora => {
+                    const btnH = document.createElement('button');
+                    btnH.className = 'btn-horario-item';
+                    btnH.textContent = hora;
+                    if (estaHoraOcupada(isoDate, hora)) {
+                        btnH.disabled = true;
+                        btnH.title = 'Horario ocupado';
+                    } else {
+                        btnH.onclick = () => seleccionarHorario(hora, btnH);
+                    }
+                    contenedorHorarios.appendChild(btnH);
+                });
+            }
+        }
+
+        async function seleccionarFechaExacta(isoDate, btnElement) {
+            fechaExactaSeleccionada = isoDate;
+            horaSeleccionada = '';
+
+            document.querySelectorAll('.btn-fecha-item').forEach(b => b.classList.remove('selected'));
+            if (btnElement) {
+                btnElement.classList.add('selected');
+            }
+
+            document.getElementById('caja-resumen-final').style.display = 'none';
+            const btnReservar = document.getElementById('btn-reservar');
+            btnReservar.style.display = 'none';
+            btnReservar.disabled = false;
+            btnReservar.textContent = 'Confirmar y Agendar Cita';
+
+            await refrescarReservasBarbero();
+            renderizarGridHorarios(isoDate);
+
+            document.getElementById('seccion-horarios').style.display = 'block';
+        }
+
+        function seleccionarHorario(hora, btnElement) {
+            if (estaHoraOcupada(fechaExactaSeleccionada, hora)) {
+                alert("Este horario ya está reservado.");
+                renderizarGridHorarios(fechaExactaSeleccionada);
+                return;
+            }
+
+            horaSeleccionada = hora;
+            document.querySelectorAll('.btn-horario-item').forEach(b => b.classList.remove('selected'));
+            btnElement.classList.add('selected');
+
+            const textoResumen = `Barbero: <strong>${barberoNombre}</strong><br>Fecha: <strong>${fechaExactaSeleccionada}</strong> a las <strong>${horaSeleccionada} hrs</strong>`;
+            document.getElementById('texto-resumen-final').innerHTML = textoResumen;
+
+            document.getElementById('caja-resumen-final').style.display = 'block';
+            const btnReservar = document.getElementById('btn-reservar');
+            btnReservar.style.display = 'block';
+            btnReservar.disabled = false;
+            btnReservar.textContent = 'Confirmar y Agendar Cita';
+        }
+
+        function alternarCampoCpfPago() {
+            const metodo = document.getElementById('metodo-pago-reserva').value;
+            const campoCpf = document.getElementById('campo-cpf-pago');
+            if (campoCpf) {
+                campoCpf.style.display = metodo === 'pix' ? 'flex' : 'none';
+            }
+        }
+
+        async function copiarCodigoPixReserva() {
+            const codigo = (document.getElementById('codigo-pix-valor').textContent || '').trim();
+            if (!codigo) return;
+            try {
+                await navigator.clipboard.writeText(codigo);
+                alert("Código PIX copiado.");
+            } catch (_) {
+                alert("Copia el código PIX manualmente.");
+            }
+        }
+
+        function monitorearEstadoPagoReserva(reservaId) {
+            if (intervaloEstadoPago) {
+                clearInterval(intervaloEstadoPago);
+                intervaloEstadoPago = null;
+            }
+
+            intervaloEstadoPago = setInterval(async () => {
+                try {
+                    const res = await fetch(`${API}/pagos/reserva/${reservaId}`);
+                    if (!res.ok) return;
+                    const pago = await res.json();
+                    const estadoPago = (pago.estado || 'pendiente').toLowerCase();
+                    const estadoTextoEl = document.getElementById('estado-pago-texto');
+
+                    if (estadoPago === 'aprobado') {
+                        clearInterval(intervaloEstadoPago);
+                        intervaloEstadoPago = null;
+                        if (estadoTextoEl) {
+                            estadoTextoEl.textContent = `Reserva #${reservaId} — Pago APROBADO. Tu cita está confirmada.`;
+                        }
+                        const citasLocales = JSON.parse(localStorage.getItem('citas_b_styles_global') || '[]');
+                        const actualizada = citasLocales.map(c =>
+                            String(c.backend_id) === String(reservaId) ? { ...c, estado: 'confirmada' } : c
+                        );
+                        localStorage.setItem('citas_b_styles_global', JSON.stringify(actualizada));
+                    } else if (estadoPago === 'rechazado' || estadoPago === 'cancelado') {
+                        clearInterval(intervaloEstadoPago);
+                        intervaloEstadoPago = null;
+                        if (estadoTextoEl) {
+                            estadoTextoEl.textContent = `Reserva #${reservaId} — Estado del pago: ${estadoPago}.`;
+                        }
+                    } else if (estadoTextoEl) {
+                        estadoTextoEl.textContent = `Reserva #${reservaId} — Estado del pago: ${estadoPago} (verificando...)`;
+                    }
+                } catch (_) {}
+            }, 4000);
+        }
+
+        function guardarCitaEnLocalStorage(respData, clienteIdNum, primerServicio, estadoForzado = null) {
+            const citasLocales = JSON.parse(localStorage.getItem('citas_b_styles_global') || '[]');
+            const existe = citasLocales.some(c => respData.id && String(c.backend_id) === String(respData.id));
+            if (existe) return;
+
+            const nuevaCitaLocal = {
+                id: respData.id || Date.now(),
+                backend_id: respData.id || null,
+                cliente_id: clienteIdNum,
+                barbero_id: parseInt(barberoId, 10),
+                barbero_nombre: barberoNombre,
+                barberia_direccion: barberoDireccion || 'Rua Marte, 669 - Sítio Cercado, Curitiba',
+                fecha: fechaExactaSeleccionada,
+                hora: horaSeleccionada,
+                servicios: serviciosSeleccionados.length > 0 ? serviciosSeleccionados : [primerServicio.nombre || 'Servicio'],
+                total: respData.precio_cobrado || totalCalculado || primerServicio.precio || 0,
+                estado: (estadoForzado || respData.estado || 'Pendiente de pago').toLowerCase()
+            };
+            citasLocales.push(nuevaCitaLocal);
+            localStorage.setItem('citas_b_styles_global', JSON.stringify(citasLocales));
+        }
+
+        async function confirmarReservaCliente() {
+            if (enviandoReserva) return;
+
+            if (!fechaExactaSeleccionada || !horaSeleccionada) {
+                alert("Por favor selecciona una fecha y un horario.");
+                return;
+            }
+
+            await refrescarReservasBarbero();
+            if (estaHoraOcupada(fechaExactaSeleccionada, horaSeleccionada)) {
+                alert("Ese horario ya fue ocupado por otra reserva.");
+                renderizarGridHorarios(fechaExactaSeleccionada);
+                document.getElementById('btn-reservar').style.display = 'none';
+                return;
+            }
+
+            const clienteSesion = JSON.parse(localStorage.getItem('cliente_b_styles') || '{}');
+            const clienteIdNum = parseInt(clienteSesion.id || localStorage.getItem('cliente_id') || '0', 10);
+
+            if (!clienteIdNum) {
+                alert("Debes iniciar sesión como cliente para agendar una cita.");
+                window.location.href = 'cliente.html';
+                return;
+            }
+
+            const primerServicio = serviciosDetallados[0] || (perfilBarberoActual && perfilBarberoActual.servicios && perfilBarberoActual.servicios[0]);
+            if (!primerServicio || !primerServicio.id) {
+                alert("Este barbero aún no tiene servicios configurados en el sistema.");
+                return;
+            }
+
+            const btnReservar = document.getElementById('btn-reservar');
+            enviandoReserva = true;
+            btnReservar.disabled = true;
+            btnReservar.textContent = 'Agendando cita...';
+
+            let reservaCreada = null;
+
+            try {
+                const payload = {
+                    cliente_id: clienteIdNum,
+                    barbero_id: parseInt(barberoId, 10),
+                    barbero_servicio_id: parseInt(primerServicio.id, 10),
+                    fecha_hora_inicio: `${fechaExactaSeleccionada}T${horaSeleccionada}:00`
+                };
+
+                const response = await fetch(`${API}/reservas/`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const respData = await parsearRespuestaSegura(response);
+
+                if (!response.ok) {
+                    const detalleError = Array.isArray(respData.detail)
+                        ? respData.detail.map(item => item.msg || JSON.stringify(item)).join(' | ')
+                        : (respData.detail || `Error HTTP ${response.status} al registrar la reserva.`);
+                    alert(detalleError);
+                    await refrescarReservasBarbero();
+                    renderizarGridHorarios(fechaExactaSeleccionada);
+                    btnReservar.disabled = false;
+                    btnReservar.textContent = 'Confirmar y Agendar Cita';
+                    return;
+                }
+
+                reservaCreada = respData;
+                guardarCitaEnLocalStorage(reservaCreada, clienteIdNum, primerServicio);
+                await refrescarReservasBarbero();
+                renderizarGridHorarios(fechaExactaSeleccionada);
+                btnReservar.textContent = 'Cita Agendada ✓';
+
+                const metodoPago = document.getElementById('metodo-pago-reserva').value || 'pix';
+                const cpfLimpio = (document.getElementById('cpf-pago-reserva').value || '').replace(/\D/g, '');
+                const payloadPago = {
+                    reserva_id: reservaCreada.id,
+                    metodo: metodoPago
+                };
+                if (metodoPago === 'pix' && cpfLimpio.length === 11) {
+                    payloadPago.cpf = cpfLimpio;
+                }
+
+                const respPago = await fetch(`${API}/pagos/iniciar`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payloadPago)
+                });
+                const dataPago = await parsearRespuestaSegura(respPago);
+
+                if (!respPago.ok) {
+                    alert(dataPago.detail || "Reserva creada, pero no se pudo iniciar el pago.");
+                    btnReservar.disabled = false;
+                    btnReservar.textContent = 'Confirmar y Agendar Cita';
+                    return;
+                }
+
+                localStorage.setItem('ultima_reserva_pendiente_pago', JSON.stringify({
+                    reserva_id: reservaCreada.id,
+                    referencia_externa: dataPago.pago?.referencia_externa || ''
+                }));
+
+                const estadoActualizado = (dataPago.estado_reserva || reservaCreada.estado || 'Pendiente de pago').toLowerCase();
+                const citasLocales = JSON.parse(localStorage.getItem('citas_b_styles_global') || '[]');
+                const actualizada = citasLocales.map(c =>
+                    String(c.backend_id) === String(reservaCreada.id) ? { ...c, estado: estadoActualizado } : c
+                );
+                localStorage.setItem('citas_b_styles_global', JSON.stringify(actualizada));
+
+                const cajaPago = document.getElementById('caja-pago-iniciado');
+                const estadoTexto = document.getElementById('estado-pago-texto');
+                const bloquePix = document.getElementById('bloque-codigo-pix');
+                const codigoPixValor = document.getElementById('codigo-pix-valor');
+                const bloqueCheckout = document.getElementById('bloque-link-checkout');
+                const linkCheckout = document.getElementById('link-checkout-mp');
+
+                cajaPago.style.display = 'block';
+                bloquePix.style.display = 'none';
+                bloqueCheckout.style.display = 'none';
+
+                const montoPago = dataPago.pago?.monto ?? (reservaCreada.precio_cobrado || totalCalculado || 0);
+                const monedaPago = dataPago.pago?.moneda ?? 'BRL';
+                estadoTexto.textContent = `Reserva #${reservaCreada.id} (${dataPago.estado_reserva || reservaCreada.estado}) — Pago ${dataPago.pago?.estado || 'pendiente'} por ${montoPago} ${monedaPago}.`;
+
+                if (metodoPago === 'pix') {
+                    bloquePix.style.display = 'block';
+                    codigoPixValor.textContent = dataPago.codigo_pix || 'Código PIX no disponible.';
+                    if (dataPago.url_checkout) {
+                        bloqueCheckout.style.display = 'block';
+                        linkCheckout.href = dataPago.url_checkout;
+                        linkCheckout.textContent = 'Abrir comprobante / enlace PIX →';
+                    }
+                } else if (dataPago.url_checkout) {
+                    bloqueCheckout.style.display = 'block';
+                    linkCheckout.href = dataPago.url_checkout;
+                    linkCheckout.textContent = 'Abrir Checkout de Mercado Pago →';
+                    window.open(dataPago.url_checkout, '_blank', 'noopener,noreferrer');
+                }
+
+                monitorearEstadoPagoReserva(reservaCreada.id);
+            } catch (e) {
+                if (reservaCreada && reservaCreada.id) {
+                    alert("La cita se registró, pero ocurrió un problema al iniciar el pago.");
+                } else {
+                    alert("No se pudo conectar con el servidor para registrar la cita o iniciar el pago.");
+                }
+                btnReservar.disabled = false;
+                btnReservar.textContent = 'Confirmar y Agendar Cita';
+            } finally {
+                enviandoReserva = false;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B STYLES - Dashboard Barbero</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="BARBERIA.css">
+    <style>
+        /* ENCABEZADO: Título centrado y avatar interactivo en la esquina derecha */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 30px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        header::before {
+            content: "";
+            width: 45px;
+        }
+
+        .brand-title {
+            margin: 0 auto !important;
+            font-size: 3rem !important;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .user-avatar-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: rgba(15, 15, 15, 0.9);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.7);
+        }
+
+        /* CONTENEDOR PRINCIPAL DEL PANEL */
+        .dashboard-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        /* CUADRÍCULA DE ACCESOS */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px;
+            margin-top: 15px;
+            margin-bottom: 35px;
+            width: 100%;
+        }
+
+        .menu-card {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            text-align: center;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        /* RECUADRO OSCURO TRANSLÚCIDO UNIFICADO (145px x 145px) */
+        .icon-box-img {
+            width: 145px !important;
+            height: 145px !important;
+            background: rgba(15, 15, 15, 0.45) !important;
+            border: 1px solid rgba(212, 175, 55, 0.45) !important;
+            border-radius: 24px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin-bottom: 12px !important;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6) !important;
+            backdrop-filter: blur(8px) !important;
+            transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+            overflow: hidden !important;
+        }
+
+        .menu-card:hover .icon-box-img {
+            transform: scale(1.08);
+            border-color: rgba(212, 175, 55, 0.85) !important;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.75), 0 0 12px rgba(212, 175, 55, 0.25) !important;
+        }
+
+        .menu-card:active .icon-box-img {
+            transform: scale(0.97);
+            transition: transform 0.08s ease;
+        }
+
+        /* NORMALIZACIÓN DE DIMENSIONES DE ICONOS (recuadro de 145px x 145px) */
+        .icon-box-img .custom-icon {
+            max-width: none !important;
+            max-height: none !important;
+            object-fit: contain !important;
+            transition: filter 0.3s ease, transform 0.25s ease !important;
+        }
+
+        .icon-box-img .custom-icon.icon-config {
+            width: 112px !important;
+            height: 112px !important;
+        }
+
+        .icon-box-img .custom-icon.icon-reservas {
+            width: 116px !important;
+            height: 116px !important;
+        }
+
+        .icon-box-img .custom-icon.icon-preferencias {
+            width: 116px !important;
+            height: 116px !important;
+        }
+
+        .icon-box-img .custom-icon.icon-pagos {
+            width: 120px !important;
+            height: 120px !important;
+        }
+
+        .menu-card:hover .custom-icon {
+            filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.45));
+        }
+
+        /* TEXTOS */
+        .menu-title {
+            color: #d4af37;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+        }
+
+        /* NAVEGACIÓN INFERIOR ALINEADA */
+        .bottom-nav-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-top: 25px;
+            padding: 0 15px;
+            box-sizing: border-box;
+        }
+
+        .nav-text-btn {
+            background: none;
+            border: none;
+            color: #d4af37;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: color 0.2s ease, text-shadow 0.2s ease;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .nav-text-btn:hover {
+            color: #ffdf6d;
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="brand-title">B STYLES</h1>
+
+        <button type="button" class="user-avatar-btn" onclick="window.location.href='configuracion_barbero.html'" title="Ir a Configuración y Perfil">
+            <img id="avatar-img" src="icono-configuracion_2.png" alt="Perfil Barbero" class="user-avatar">
+        </button>
+    </header>
+
+    <main class="dashboard-wrapper">
+        <div class="dashboard-container">
+            
+            <div class="menu-grid">
+                
+                <!-- 1. Configuración -->
+                <div class="menu-card" onclick="window.location.href='configuracion_barbero.html'">
+                    <div class="icon-box-img">
+                        <img src="icono-configuracion_2.png" alt="Configuración" class="custom-icon icon-config">
+                    </div>
+                    <span class="menu-title">Configuración</span>
+                </div>
+
+                <!-- 2. Reservas -->
+                <div class="menu-card" onclick="window.location.href='reservas_barbero.html'">
+                    <div class="icon-box-img">
+                        <img src="icono-reservas_2.png" alt="Reservas" class="custom-icon icon-reservas">
+                    </div>
+                    <span class="menu-title">Reservas</span>
+                </div>
+
+                <!-- 3. Preferencias del cliente -->
+                <div class="menu-card" onclick="window.location.href='preferencias_cliente.html'">
+                    <div class="icon-box-img">
+                        <img src="icono-preferencias-del-cliente.png" alt="Preferencias del cliente" class="custom-icon icon-preferencias">
+                    </div>
+                    <span class="menu-title">Preferencias del cliente</span>
+                </div>
+
+                <!-- 4. Pagos -->
+                <div class="menu-card" onclick="window.location.href='pagos_barbero.html'">
+                    <div class="icon-box-img">
+                        <img src="icono-pagos_2.png" alt="Pagos" class="custom-icon icon-pagos">
+                    </div>
+                    <span class="menu-title">Pagos</span>
+                </div>
+
+            </div>
+
+            <div class="bottom-nav-actions">
+                <button type="button" class="nav-text-btn" onclick="volverAlRegistro()">← Atrás</button>
+                <button type="button" class="nav-text-btn" onclick="irAdelante()">Adelante →</button>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const barberoData = JSON.parse(sessionStorage.getItem('barbero') || localStorage.getItem('barbero') || 'null');
+        if (barberoData && barberoData.foto_perfil) {
+            document.getElementById('avatar-img').src = barberoData.foto_perfil;
+        }
+
+        if (document.referrer && document.referrer.includes(window.location.origin) && !document.referrer.endsWith('barbero.html')) {
+            sessionStorage.setItem('pagina_adelante_dashboard', document.referrer);
+        }
+
+        function volverAlRegistro() {
+            window.location.href = 'barbero.html';
+        }
+
+        function irAdelante() {
+            const paginaAnterior = sessionStorage.getItem('pagina_adelante_dashboard');
+            if (paginaAnterior) {
+                window.location.href = paginaAnterior;
+            } else {
+                history.forward();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><link rel="icon" href="icono-barberos-online.png">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B STYLES - Reserva tu cita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="BARBERIA.css">
+    <style>
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 65px;
+            margin: 250px auto 0 auto;
+            padding: 10px 26px;
+            background: rgba(10, 10, 10, 0.75);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 30px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #e0e0e0;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .stat-number {
+            color: #d4af37;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .stat-divider {
+            width: 1px;
+            height: 18px;
+            background: rgba(212, 175, 55, 0.4);
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <h1 class="brand-title">B STYLES</h1>
+    </header>
+
+    <main>
+        <div class="floating-actions">
+            <button class="btn-gold" onclick="window.location.href='cliente.html'">SOY CLIENTE</button>
+            <button class="btn-gold" onclick="window.location.href='barbero.html'">SOY BARBERO</button>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span>Clientes</span>
+                <span id="count-clientes" class="stat-number">0</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <span>Barberos</span>
+                <span id="count-barberos" class="stat-number">0</span>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const API = 'http://127.0.0.1:8000';
+
+        async function cargarEstadisticas() {
+            try {
+                const res = await fetch(`${API}/api/estadisticas`);
+                if (res.ok) {
+                    const data = await res.json();
+                    document.getElementById('count-clientes').textContent = data.clientes ?? 0;
+                    document.getElementById('count-barberos').textContent = data.barberos ?? 0;
+                }
+            } catch (e) {
+                console.error('Error cargando estadísticas:', e);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', cargarEstadisticas);
+    </script>
+
+</body>
+</html>

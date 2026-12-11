@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B STYLES - Mis Reservas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="BARBERIA.css">
+    <style>
+        body {
+            background-color: #0b0b0b;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 30px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        header::before {
+            content: "";
+            width: 45px;
+        }
+
+        .brand-title {
+            margin: 0 auto !important;
+            text-align: center;
+            color: #d4af37;
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .close-window-btn {
+            background: none;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14%;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #d4af37;
+            font-size: 1.2rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .close-window-btn:hover {
+            background-color: #d4af37;
+            color: #000000;
+            transform: scale(1.08);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
+        }
+
+        .reservas-wrapper {
+            width: 100%;
+            max-width: 960px;
+            margin: 10px auto 30px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .panel-card {
+            background: rgba(12, 12, 12, 0.45);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+        }
+
+        .panel-title-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 8px;
+        }
+
+        .panel-icon-img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            padding: 4px;
+            background: rgba(20, 20, 20, 0.9);
+            flex-shrink: 0;
+        }
+
+        .panel-card h2 {
+            color: #d4af37;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .panel-card p.subtitulo {
+            color: #bbbbbb;
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        /* BANNER DE ESPACIO LIBERADO */
+        #banner-espacio-libre {
+            display: none;
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid #d4af37;
+            border-radius: 14px;
+            padding: 15px 20px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-tomar-espacio {
+            background: #d4af37;
+            color: #000000;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .btn-tomar-espacio:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        /* LISTADO DE RESERVAS */
+        .reservas-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .reserva-item {
+            background: rgba(20, 20, 20, 0.65);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 14px;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .reserva-cabecera {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .reserva-cabecera h3 {
+            margin: 0;
+            color: #d4af37;
+            font-size: 1.02rem;
+            text-transform: uppercase;
+        }
+
+        .reserva-detalles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 8px 18px;
+            font-size: 0.85rem;
+            color: #e4e4e4;
+        }
+
+        .detalle-linea {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .icono-ubicacion-mapa {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            transform: scale(1.35);
+            margin-right: 3px;
+            flex-shrink: 0;
+        }
+
+        .detalle-label {
+            color: #b5b5b5;
+            font-weight: 600;
+        }
+
+        .detalle-valor {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .total-destacado {
+            color: #d4af37;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .estado-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .estado-pendiente {
+            background: rgba(255, 193, 7, 0.15);
+            border: 1px solid #ffc107;
+            color: #ffc107;
+        }
+
+        .estado-confirmada {
+            background: rgba(40, 167, 69, 0.18);
+            border: 1px solid #28a745;
+            color: #6ee787;
+        }
+
+        .reserva-acciones {
+            display: flex;
+            align-items: center;
+            align-self: center;
+        }
+
+        .btn-cancelar-cita {
+            background: transparent;
+            border: 1px solid #dc3545;
+            color: #ff6b7a;
+            padding: 9px 15px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-cancelar-cita:hover {
+            background: #dc3545;
+            color: #ffffff;
+        }
+
+        .bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 960px;
+            margin: 20px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .nav-link-gold {
+            color: #d4af37;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="brand-title">B STYLES</h1>
+        <button class="close-window-btn" onclick="window.location.href='cliente_dashboard.html'" title="Volver al panel">✕</button>
+    </header>
+
+    <main class="reservas-wrapper">
+        <!-- Alerta Global de Espacio Liberado -->
+        <div id="banner-espacio-libre">
+            <div>
+                <strong style="color: #d4af37; font-size: 0.92rem;">ESPACIO LIBERADO</strong>
+                <p id="texto-alerta-libre" style="margin: 4px 0 0 0; font-size: 0.85rem; color: #ffffff;"></p>
+            </div>
+            <button id="btn-tomar-espacio" class="btn-tomar-espacio">Ocupar este horario</button>
+        </div>
+
+        <!-- Encabezado de Mis Reservas -->
+        <div class="panel-card">
+            <div class="panel-title-row">
+                <img src="icono_reservas_cliente.png" alt="Mis Reservas" class="panel-icon-img">
+                <h2>Mis Reservas</h2>
+            </div>
+            <p class="subtitulo">Revisa todos los detalles de tus citas activas. Las citas pasadas y canceladas se retiran automáticamente de tu lista.</p>
+
+            <div id="contenedor-mis-reservas" class="reservas-lista">
+                <p style="color: #888; font-size: 0.85rem; margin: 0;">Cargando tus reservas...</p>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="cliente_dashboard.html" class="nav-link-gold">← Volver al Panel</a>
+            <a href="reservas_cliente.html" class="nav-link-gold">+ Nueva Reserva</a>
+        </div>
+    </main>
+
+    <script>
+        const API = 'http://127.0.0.1:8000';
+        const LIMITE_HORAS_CANCELACION = 2;
+        const DIRECCION_POR_DEFECTO = 'Rua Marte, 669 - Sítio Cercado, Curitiba';
+        let citasVisiblesActuales = [];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            cargarMisReservas();
+            verificarAlertasEspaciosLibres();
+        });
+
+        window.addEventListener('storage', (event) => {
+            if (event.key === 'citas_b_styles_global') {
+                cargarMisReservas();
+            }
+            if (event.key === 'alertas_espacios_libres') {
+                verificarAlertasEspaciosLibres();
+            }
+        });
+
+        function formatearDiaCita(fechaIso) {
+            if (!fechaIso) return 'Por confirmar';
+            if (fechaIso.includes('-')) {
+                const [anio, mes, dia] = fechaIso.split('-').map(Number);
+                const fechaObj = new Date(anio, mes - 1, dia);
+                const legible = fechaObj.toLocaleDateString('es-ES', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+                return legible.charAt(0).toUpperCase() + legible.slice(1);
+            }
+            return fechaIso;
+        }
+
+        async function cargarMisReservas() {
+            const contenedor = document.getElementById('contenedor-mis-reservas');
+            const citasLocales = JSON.parse(localStorage.getItem('citas_b_styles_global') || '[]');
+            const clienteSesion = JSON.parse(localStorage.getItem('cliente_b_styles') || '{}');
+            const clienteId = clienteSesion.id || localStorage.getItem('cliente_id');
+            const direccionGuardada = localStorage.getItem('barberia_direccion_seleccionada') || DIRECCION_POR_DEFECTO;
+
+            let citasServidor = [];
+            if (clienteId) {
+                try {
+                    const res = await fetch(`${API}/clientes/${clienteId}/reservas`, { cache: 'no-store' });
+                    if (res.ok) {
+                        const data = await res.json();
+                        citasServidor = data.map(r => {
+                            const [fechaPart, horaFull] = (r.fecha_hora_inicio || '').split('T');
+                            const estadoServidor = (r.estado || 'pendiente').trim();
+                            return {
+                                id: r.id,
+                                backend_id: r.id,
+                                cliente_id: r.cliente_id,
+                                barbero_id: r.barbero_id,
+                                barbero_nombre: r.barbero_nombre,
+                                barberia_direccion: r.barberia_direccion || DIRECCION_POR_DEFECTO,
+                                fecha: fechaPart || '',
+                                hora: horaFull ? horaFull.slice(0, 5) : '09:00',
+                                servicios: [r.servicio_nombre || 'Servicio'],
+                                total: r.precio_cobrado || 45,
+                                estado: estadoServidor.toLowerCase() === 'cancelada' ? 'cancelada' : estadoServidor
+                            };
+                        });
+                    }
+                } catch (e) {
+                    console.warn("No se pudieron obtener reservas del servidor.");
+                }
+            }
+
+            // Priorizar siempre el estado del servidor cuando exista backend_id
+            const idsBackendEnServidor = new Set(citasServidor.map(c => String(c.backend_id)));
+            const localesSinDuplicar = citasLocales.filter(c => !c.backend_id || !idsBackendEnServidor.has(String(c.backend_id)));
+            const citas = [...citasServidor, ...localesSinDuplicar];
+
+            if (!citas || citas.length === 0) {
+                citasVisiblesActuales = [];
+                contenedor.innerHTML = `<p style="color: #888; font-size: 0.85rem; margin: 0;">No tienes reservas activas registradas.</p>`;
+                return;
+            }
+
+            const ahora = new Date();
+
+            const citasVigentes = citas.filter(cita => {
+                if (!cita || (cita.estado || '').toLowerCase() === 'cancelada') return false;
+                if (!cita.fecha || !cita.fecha.includes('-')) return false;
+
+                const [anio, mes, dia] = cita.fecha.split('-').map(Number);
+                const [horas, minutos] = (cita.hora || '00:00').split(':').map(Number);
+                const fechaCitaObj = new Date(anio, mes - 1, dia, horas || 0, minutos || 0, 0);
+
+                return fechaCitaObj > ahora;
+            });
+
+            citasVisiblesActuales = citasVigentes;
+
+            if (citasVigentes.length === 0) {
+                contenedor.innerHTML = `<p style="color: #888; font-size: 0.85rem; margin: 0;">No tienes reservas activas en este momento.</p>`;
+                return;
+            }
+
+            contenedor.innerHTML = '';
+
+            citasVigentes.slice().reverse().forEach(cita => {
+                const estadoRaw = (cita.estado || 'pendiente').trim();
+                const esConfirmada = estadoRaw.toLowerCase() === 'confirmada';
+                const claseEstado = esConfirmada ? 'estado-confirmada' : 'estado-pendiente';
+                const etiquetaMonto = esConfirmada ? 'Total pagado:' : 'Total a pagar:';
+
+                const barberoNombre = cita.barbero_nombre || localStorage.getItem('barbero_seleccionado_nombre') || 'Barbero B Styles';
+                const direccionBarberia = cita.barberia_direccion || cita.direccion || direccionGuardada;
+                const diaCita = formatearDiaCita(cita.fecha);
+                const horarioCita = cita.hora ? `${cita.hora} hrs` : 'Por confirmar';
+                const serviciosTxt = Array.isArray(cita.servicios) && cita.servicios.length > 0
+                    ? cita.servicios.join(', ')
+                    : (cita.servicios || 'Corte Clásico');
+                const totalNum = parseFloat(cita.total || 45);
+                const totalFormateado = `R$ ${totalNum.toFixed(2).replace('.', ',')}`;
+
+                const card = document.createElement('div');
+                card.className = 'reserva-item';
+                card.innerHTML = `
+                    <div style="flex: 1; min-width: 260px;">
+                        <div class="reserva-cabecera">
+                            <h3>Barbero: ${barberoNombre}</h3>
+                            <span class="estado-badge ${claseEstado}">${estadoRaw}</span>
+                        </div>
+                        <div class="reserva-detalles-grid">
+                            <p class="detalle-linea">
+                                <img src="icono barberias cerca.png" alt="Ubicación" class="icono-ubicacion-mapa">
+                                <span class="detalle-label">Barbería:</span>
+                                <span class="detalle-valor">${direccionBarberia}</span>
+                            </p>
+                            <p class="detalle-linea">
+                                <span class="detalle-label">Día de la cita:</span>
+                                <span class="detalle-valor">${diaCita}</span>
+                            </p>
+                            <p class="detalle-linea">
+                                <span class="detalle-label">Horario:</span>
+                                <span class="detalle-valor">${horarioCita}</span>
+                            </p>
+                            <p class="detalle-linea">
+                                <span class="detalle-label">${etiquetaMonto}</span>
+                                <span class="total-destacado">${totalFormateado}</span>
+                            </p>
+                            <p class="detalle-linea" style="grid-column: 1 / -1;">
+                                <span class="detalle-label">Servicios:</span>
+                                <span class="detalle-valor">${serviciosTxt}</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="reserva-acciones">
+                        <button class="btn-cancelar-cita" onclick="cancelarCita('${cita.id}', '${cita.backend_id || ''}')">Cancelar Cita</button>
+                    </div>
+                `;
+                contenedor.appendChild(card);
+            });
+        }
+
+        function puedeCancelarCita(fechaIso, horaStr) {
+            if (!fechaIso || !horaStr) return true;
+
+            const [anio, mes, dia] = fechaIso.split('-').map(Number);
+            const [horas, minutos] = horaStr.split(':').map(Number);
+
+            const fechaCita = new Date(anio, mes - 1, dia, horas || 0, minutos || 0, 0);
+            const ahora = new Date();
+
+            const diferenciaHoras = (fechaCita.getTime() - ahora.getTime()) / (1000 * 60 * 60);
+            return diferenciaHoras >= LIMITE_HORAS_CANCELACION;
+        }
+
+        async function cancelarCita(citaId, backendId) {
+            let citas = JSON.parse(localStorage.getItem('citas_b_styles_global') || '[]');
+            const cita = citas.find(c => String(c.id) === String(citaId) || (backendId && String(c.backend_id) === String(backendId)))
+                || citasVisiblesActuales.find(c => String(c.id) === String(citaId) || (backendId && String(c.backend_id) === String(backendId)));
+
+            if (cita && !puedeCancelarCita(cita.fecha, cita.hora)) {
+                alert(`Solo puedes cancelar tu cita con al menos ${LIMITE_HORAS_CANCELACION} horas de anticipación.`);
+                return;
+            }
+
+            const citasRestantes = citas.filter(c => {
+                const coincideId = String(c.id) === String(citaId);
+                const coincideBackend = backendId && c.backend_id && String(c.backend_id) === String(backendId);
+                return !coincideId && !coincideBackend;
+            });
+            localStorage.setItem('citas_b_styles_global', JSON.stringify(citasRestantes));
+
+            if (cita) {
+                const alertas = JSON.parse(localStorage.getItem('alertas_espacios_libres') || '[]');
+                const nuevaAlerta = {
+                    id: Date.now(),
+                    barbero_id: cita.barbero_id,
+                    barbero_nombre: cita.barbero_nombre || 'Barbero B Styles',
+                    barberia_direccion: cita.barberia_direccion || cita.direccion || DIRECCION_POR_DEFECTO,
+                    fecha: cita.fecha,
+                    hora: cita.hora,
+                    servicios: cita.servicios || ['Corte Clásico'],
+                    total: cita.total || 45.00,
+                    activa: true,
+                    creada_en: new Date().toISOString()
+                };
+                alertas.unshift(nuevaAlerta);
+                localStorage.setItem('alertas_espacios_libres', JSON.stringify(alertas));
+            }
+
+            const idReal = backendId || citaId;
+            const clienteSesion = JSON.parse(localStorage.getItem('cliente_b_styles') || '{}');
+            const telefonoCliente = clienteSesion.telefono || localStorage.getItem('cliente_telefono') || '';
+
+            try {
+                await fetch(`${API}/reservas/${idReal}/cancelar`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ telefono: telefonoCliente })
+                });
+            } catch (e) {
+                console.warn("Cancelación registrada localmente.");
+            }
+
+            alert("Cita cancelada y retirada de tus reservas. Se emitió una alerta de espacio liberado.");
+            cargarMisReservas();
+            verificarAlertasEspaciosLibres();
+        }
+
+        function verificarAlertasEspaciosLibres() {
+            const alertas = JSON.parse(localStorage.getItem('alertas_espacios_libres') || '[]');
+            const alertaActiva = alertas.find(a => a.activa);
+            const banner = document.getElementById('banner-espacio-libre');
+
+            if (!alertaActiva) {
+                banner.style.display = 'none';
+                return;
+            }
+
+            document.getElementById('texto-alerta-libre').innerHTML =
+                `Se liberó un horario con <strong>${alertaActiva.barbero_nombre}</strong> (${alertaActiva.barberia_direccion || DIRECCION_POR_DEFECTO}) el <strong>${formatearDiaCita(alertaActiva.fecha)}</strong> a las <strong>${alertaActiva.hora} hrs</strong>.`;
+
+            document.getElementById('btn-tomar-espacio').onclick = () => {
+                localStorage.setItem('barbero_seleccionado_id', alertaActiva.barbero_id);
+                localStorage.setItem('barbero_seleccionado_nombre', alertaActiva.barbero_nombre);
+                localStorage.setItem('barberia_direccion_seleccionada', alertaActiva.barberia_direccion || DIRECCION_POR_DEFECTO);
+                localStorage.setItem('servicios_seleccionados', JSON.stringify(alertaActiva.servicios || ['Corte Clásico']));
+
+                const actualizadas = alertas.map(a => a.id === alertaActiva.id ? { ...a, activa: false } : a);
+                localStorage.setItem('alertas_espacios_libres', JSON.stringify(actualizadas));
+
+                window.location.href = 'reservas_cliente.html';
+            };
+
+            banner.style.display = 'flex';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B STYLES - Mis Favoritos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="BARBERIA.css">
+    <style>
+        .fav-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 25px 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .fav-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .fav-title {
+            color: #d4af37;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+        }
+
+        .fav-list {
+            list-style: none;
+            margin: 0 0 22px 0;
+            padding: 18px;
+            min-height: 180px;
+            background: rgba(15, 15, 15, 0.45);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .fav-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 14px;
+            background: rgba(25, 25, 25, 0.78);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+        }
+
+        .fav-item-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #ffdf6d;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            text-align: left;
+            text-transform: uppercase;
+            min-width: 0;
+        }
+
+        .fav-item-text {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .barber-photo {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid #d4af37;
+            background: #141414;
+            flex-shrink: 0;
+        }
+
+        .star-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .star-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            margin: 0;
+            font-size: 1.05rem;
+            line-height: 1;
+            color: #d4af37;
+            cursor: pointer;
+            transition: transform 0.15s ease, color 0.15s ease;
+        }
+
+        .star-btn:hover {
+            transform: scale(1.18);
+            color: #ffdf6d;
+        }
+
+        .star-btn.filled {
+            color: #d4af37;
+            text-shadow: 0 0 6px rgba(212, 175, 55, 0.55);
+        }
+
+        .btn-eliminar-fav {
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #d4af37;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .btn-eliminar-fav:hover {
+            background: #c0392b;
+            border-color: #c0392b;
+            color: #ffffff;
+        }
+
+        .actions-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-lista-barberos {
+            background: #d4af37;
+            color: #000000;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-lista-barberos:hover {
+            background: #ffdf6d;
+            transform: scale(1.03);
+        }
+
+        .btn-vaciar-fav {
+            background: rgba(15, 15, 15, 0.85);
+            color: #d4af37;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            border-radius: 10px;
+            padding: 12px 18px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-vaciar-fav:hover {
+            background: #c0392b;
+            border-color: #c0392b;
+            color: #ffffff;
+        }
+
+        .bottom-nav-actions {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            width: 100%;
+            margin-top: 22px;
+            padding: 0 5px;
+            box-sizing: border-box;
+        }
+
+        .nav-text-btn {
+            background: none;
+            border: none;
+            color: #d4af37;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: color 0.2s ease, text-shadow 0.2s ease;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+            padding: 0;
+        }
+
+        .nav-text-btn:hover {
+            color: #ffdf6d;
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <main class="fav-wrapper">
+        <div class="fav-container">
+            <h1 class="fav-title">Mis Favoritos</h1>
+
+            <ul id="lista-favoritos" class="fav-list"></ul>
+
+            <div class="actions-group">
+                <button type="button" class="btn-lista-barberos" onclick="irAListaDeBarberos()">
+                    Lista de Barberos
+                </button>
+                <button type="button" class="btn-vaciar-fav" onclick="vaciarFavoritos()">
+                    Eliminar todos
+                </button>
+            </div>
+
+            <div class="bottom-nav-actions">
+                <button type="button" class="nav-text-btn" onclick="volverAlPanel()">← Atrás</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const CLAVE_FAVORITOS = 'b_styles_favoritos_elegidos';
+        const CLAVE_RESENAS_BARBEROS = 'b_styles_resenas_barberos';
+
+        document.addEventListener('DOMContentLoaded', renderizarFavoritos);
+
+        function obtenerIdentificadorCliente() {
+            const rawCliente = localStorage.getItem('cliente_b_styles') || sessionStorage.getItem('cliente_b_styles');
+            let clienteId = localStorage.getItem('cliente_id');
+
+            if (rawCliente) {
+                try {
+                    const c = JSON.parse(rawCliente);
+                    if (c && (c.id || c.email || c.nombre)) {
+                        return String(c.id || c.email || c.nombre);
+                    }
+                } catch (_) {}
+            }
+
+            if (!clienteId) {
+                clienteId = `cliente_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+                localStorage.setItem('cliente_id', clienteId);
+            }
+
+            return String(clienteId);
+        }
+
+        function registrarVotoEnBarberosOnline(idBarbero, puntuacion) {
+            const clienteId = obtenerIdentificadorCliente();
+            let resenas = {};
+
+            try {
+                resenas = JSON.parse(localStorage.getItem(CLAVE_RESENAS_BARBEROS) || '{}');
+            } catch (_) {
+                resenas = {};
+            }
+
+            const idB = String(idBarbero);
+            if (!resenas[idB] || typeof resenas[idB] !== 'object') {
+                resenas[idB] = {};
+            }
+
+            if (puntuacion >= 1 && puntuacion <= 5) {
+                resenas[idB][clienteId] = puntuacion;
+            } else {
+                delete resenas[idB][clienteId];
+            }
+
+            localStorage.setItem(CLAVE_RESENAS_BARBEROS, JSON.stringify(resenas));
+        }
+
+        function calificarBarbero(idBarbero, puntuacion) {
+            const guardados = JSON.parse(localStorage.getItem(CLAVE_FAVORITOS) || '[]');
+            let notaFinal = 0;
+
+            const actualizados = guardados.map(b => {
+                if (String(b.id) === String(idBarbero)) {
+                    notaFinal = Number(b.calificacion) === puntuacion ? 0 : puntuacion;
+                    return { ...b, calificacion: notaFinal };
+                }
+                return b;
+            });
+
+            localStorage.setItem(CLAVE_FAVORITOS, JSON.stringify(actualizados));
+            registrarVotoEnBarberosOnline(idBarbero, notaFinal);
+            renderizarFavoritos();
+        }
+
+        function crearEstrellas(barbero) {
+            const ratingActual = Number(barbero.calificacion) || 0;
+            const contenedorEstrellas = document.createElement('div');
+            contenedorEstrellas.className = 'star-rating';
+            contenedorEstrellas.setAttribute('aria-label', `Calificación de ${barbero.nombre}`);
+
+            for (let i = 1; i <= 5; i++) {
+                const btnEstrella = document.createElement('button');
+                btnEstrella.type = 'button';
+                const llena = i <= ratingActual;
+                btnEstrella.className = `star-btn ${llena ? 'filled' : ''}`;
+                btnEstrella.textContent = llena ? '★' : '☆';
+                btnEstrella.title = `Calificar con ${i} estrella${i > 1 ? 's' : ''}`;
+                btnEstrella.onclick = () => calificarBarbero(barbero.id, i);
+                contenedorEstrellas.appendChild(btnEstrella);
+            }
+
+            return contenedorEstrellas;
+        }
+
+        function renderizarFavoritos() {
+            const listaEl = document.getElementById('lista-favoritos');
+            const guardados = JSON.parse(localStorage.getItem(CLAVE_FAVORITOS) || '[]');
+
+            listaEl.innerHTML = '';
+
+            guardados.forEach(barbero => {
+                const li = document.createElement('li');
+                li.className = 'fav-item';
+
+                const info = document.createElement('div');
+                info.className = 'fav-item-info';
+
+                const img = document.createElement('img');
+                img.src = barbero.foto_perfil || barbero.foto || 'icono barberias cerca.png';
+                img.alt = barbero.nombre;
+                img.className = 'barber-photo';
+
+                const textoBox = document.createElement('div');
+                textoBox.className = 'fav-item-text';
+
+                const span = document.createElement('span');
+                span.textContent = barbero.nombre;
+
+                const estrellas = crearEstrellas(barbero);
+
+                textoBox.appendChild(span);
+                textoBox.appendChild(estrellas);
+
+                const btnEliminar = document.createElement('button');
+                btnEliminar.type = 'button';
+                btnEliminar.className = 'btn-eliminar-fav';
+                btnEliminar.textContent = 'Eliminar';
+                btnEliminar.onclick = () => eliminarFavorito(barbero.id);
+
+                info.appendChild(img);
+                info.appendChild(textoBox);
+
+                li.appendChild(info);
+                li.appendChild(btnEliminar);
+                listaEl.appendChild(li);
+            });
+        }
+
+        function eliminarFavorito(idBarbero) {
+            const guardados = JSON.parse(localStorage.getItem(CLAVE_FAVORITOS) || '[]');
+            const actualizados = guardados.filter(b => String(b.id) !== String(idBarbero));
+            localStorage.setItem(CLAVE_FAVORITOS, JSON.stringify(actualizados));
+            renderizarFavoritos();
+        }
+
+        function vaciarFavoritos() {
+            localStorage.removeItem(CLAVE_FAVORITOS);
+            renderizarFavoritos();
+        }
+
+        function irAListaDeBarberos() {
+            window.location.href = 'lista_de_barberos.html';
+        }
+
+        function volverAlPanel() {
+            window.location.href = 'cliente_dashboard.html';
+        }
+    </script>
+
+</body>
+</html>

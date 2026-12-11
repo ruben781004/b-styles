@@ -1,0 +1,727 @@
+body {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('FOTOS/istockphoto-506514230-612x612.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    margin: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+main {
+    position: relative;
+    z-index: 1;
+}
+
+/* Definir la fuente local para el título */
+@font-face {
+    font-family: '7thService';
+    src: url('FUENTES/7th Service.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Estilo del título */
+.brand-title {
+    font-family: '7thService', sans-serif;
+    font-size: 3rem;
+    color: #d4af37;
+    text-align: center;
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Contenedor de los botones ubicado más arriba */
+.floating-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+    margin-top: 195px;
+    width: 100%;
+}
+
+/* Botones dorados */
+.btn-gold {
+    background: #d4af37;
+    color: #000;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 14px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 175, 55, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-gold:hover {
+    background: #e6c547;
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), 0 0 30px rgba(212, 175, 55, 0.6);
+}
+
+.btn-gold:active {
+    transform: translateY(2px) scale(0.98);
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.45), 0 0 12px rgba(212, 175, 55, 0.4);
+    transition: all 0.08s ease;
+}
+
+/* ==========================================
+   ESTILOS DE PESTAÑAS DESPLEGABLES (UNIFICADO)
+   ========================================== */
+
+.auth-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+.auth-single-container {
+    width: 100%;
+    max-width: 380px;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+
+.auth-tabs {
+    display: flex;
+    background: rgba(15, 15, 15, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 25px;
+    padding: 4px;
+    margin-bottom: 25px;
+    backdrop-filter: blur(8px);
+}
+
+.tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #aaaaaa;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 8px 0;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    background: #d4af37;
+    color: #000000;
+    font-weight: 700;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+.auth-section {
+    width: 100%;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.auth-form-single {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    color: #ffffff;
+    font-weight: 600;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.required {
+    color: #d4af37;
+    margin-left: 2px;
+}
+
+.form-group input {
+    background: rgba(10, 10, 10, 0.75) !important;
+    border: 1px solid rgba(212, 175, 55, 0.5) !important;
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 2;
+    pointer-events: auto;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+}
+
+.input-password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-password-wrapper input {
+    padding-right: 40px;
+}
+
+.toggle-eye {
+    position: absolute;
+    right: 12px;
+    cursor: pointer;
+    color: #d4af37;
+    user-select: none;
+    font-size: 1.1rem;
+    z-index: 3;
+}
+
+.auth-form-single .btn-gold {
+    border-radius: 25px;
+    padding: 12px;
+    font-size: 0.95rem;
+    margin-top: 8px;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 15px 0;
+}
+
+.divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.divider span {
+    padding: 0 10px;
+    color: #aaaaaa;
+    font-size: 0.85rem;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.forgot-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.forgot-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.btn-outline-full {
+    width: 100%;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 25px;
+    padding: 10px;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: all 0.25s ease;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.btn-outline-full:hover {
+    border-color: #d4af37;
+    color: #d4af37;
+}
+
+.help-link {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    color: #ffffff;
+    text-decoration: underline;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.back-action {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.back-link {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    color: #d4af37;
+    text-decoration: none;
+}
+
+/* ==========================================
+   ESTILOS CONFIGURACIÓN DE BARBERÍA
+   ========================================== */
+
+.profile-pic-container {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(10, 10, 10, 0.8);
+    border: 2px dashed #d4af37;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s ease;
+    margin: 0 auto;
+}
+
+.profile-pic-container:hover {
+    border-color: #ffffff;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.profile-pic-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#avatar-placeholder {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    color: #d4af37;
+    text-align: center;
+}
+
+.service-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.service-row .srv-name {
+    flex: 2;
+}
+
+.service-row .srv-price {
+    flex: 1;
+}
+
+.btn-remove-srv {
+    background: transparent;
+    border: 1px solid #ff4d4d;
+    color: #ff4d4d;
+    border-radius: 6px;
+    width: 36px;
+    height: 38px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+.btn-remove-srv:hover {
+    background: #ff4d4d;
+    color: #ffffff;
+}
+
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    background: rgba(10, 10, 10, 0.75);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.days-grid label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.82rem;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.days-grid input[type="checkbox"] {
+    accent-color: #d4af37;
+    width: 16px;
+    height: 16px;
+}
+
+/* ==========================================
+   ESTILOS COMPACTOS Y NAVEGACIÓN INFERIOR
+   ========================================== */
+
+.compact-wrapper {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 10px 20px;
+}
+
+.compact-container {
+    max-width: 100% !important;
+    text-align: left !important;
+}
+
+.header-compact {
+    padding-top: 15px;
+    padding-bottom: 5px;
+}
+
+.compact-grid-form {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 25px;
+    align-items: start;
+    text-align: left;
+}
+
+.compact-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.profile-dir-row {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.profile-group {
+    margin-bottom: 0 !important;
+}
+
+.compact-avatar {
+    width: 75px !important;
+    height: 75px !important;
+    margin: 0 !important;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.services-scroll-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 140px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.compact-btn-add {
+    padding: 6px 12px !important;
+    font-size: 0.78rem !important;
+    margin-top: 4px;
+}
+
+.compact-file-input {
+    background: rgba(10, 10, 10, 0.75);
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 8px;
+    padding: 6px 10px;
+    color: #fff;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 0.8rem;
+}
+
+.days-grid-compact {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    background: rgba(10, 10, 10, 0.75);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 8px;
+    padding: 8px;
+}
+
+.days-grid-compact label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.days-grid-compact input[type="checkbox"] {
+    accent-color: #d4af37;
+    width: 14px;
+    height: 14px;
+}
+
+.time-row-group {
+    display: flex;
+    gap: 10px;
+}
+
+.time-inputs-inline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.time-inputs-inline span {
+    color: #d4af37;
+    font-size: 0.8rem;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.save-group {
+    margin-top: 10px;
+}
+
+.compact-back {
+    margin-top: 5px;
+    text-align: left;
+}
+
+/* Botones de navegación inferior (Atrás / Adelante) unificados */
+.bottom-nav-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 520px;
+    margin-top: 20px;
+    padding: 0 5px;
+    box-sizing: border-box;
+}
+
+.nav-text-btn {
+    background: none;
+    border: none;
+    color: #d4af37;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.nav-text-btn:hover {
+    color: #ffdf6d;
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+}
+
+/* ==========================================
+   PANEL PRINCIPAL DEL BARBERO (ICONOS FLOTANTES SIN MARCOS)
+   ========================================== */
+
+.dashboard-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 20px 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dashboard-container {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+/* Sin bordes, sin fondos y alineados estrictamente arriba en cada celda */
+.menu-card,
+.menu-card:hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.menu-card:hover {
+    transform: translateY(-4px);
+}
+
+.menu-card:active {
+    transform: translateY(3px);
+    transition: transform 0.08s ease;
+}
+
+.icon-box-img {
+    width: 150px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    overflow: visible;
+}
+
+.custom-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), filter 0.25s ease;
+}
+
+.menu-card:hover .custom-icon {
+    filter: drop-shadow(0 0 16px rgba(212, 175, 55, 0.9));
+}
+
+.menu-title {
+    color: #d4af37;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+}
+
+/* ==========================================
+   ESCALAS INDIVIDUALES PARA EMPAREJAR LOS ICONOS
+   ========================================== */
+
+/* 1. Configuración (engranajes: menos margen y grupo ancho) */
+.menu-card:nth-child(1) .custom-icon {
+    transform: scale(1.28);
+}
+.menu-card:nth-child(1):hover .custom-icon {
+    transform: scale(1.36);
+}
+.menu-card:nth-child(1):active .custom-icon {
+    transform: scale(1.22);
+    transition: transform 0.08s ease;
+}
+
+/* 2. Reservas (calendario: proporción cuadrada equilibrada) */
+.menu-card:nth-child(2) .custom-icon {
+    transform: scale(1.42);
+}
+.menu-card:nth-child(2):hover .custom-icon {
+    transform: scale(1.50);
+}
+.menu-card:nth-child(2):active .custom-icon {
+    transform: scale(1.36);
+    transition: transform 0.08s ease;
+}
+
+/* 3. Preferencias del cliente (silueta + globo: ligeramente más alta) */
+.menu-card:nth-child(3) .custom-icon {
+    transform: scale(1.48);
+}
+.menu-card:nth-child(3):hover .custom-icon {
+    transform: scale(1.56);
+}
+.menu-card:nth-child(3):active .custom-icon {
+    transform: scale(1.42);
+    transition: transform 0.08s ease;
+}
+
+/* 4. Pagos (billetes: mayor margen transparente, requiere más escala) */
+.menu-card:nth-child(4) .custom-icon {
+    transform: scale(1.62);
+}
+.menu-card:nth-child(4):hover .custom-icon {
+    transform: scale(1.70);
+}
+.menu-card:nth-child(4):active .custom-icon {
+    transform: scale(1.55);
+    transition: transform 0.08s ease;
+}
+
+/* Responsivo para móviles */
+@media (max-width: 768px) {
+    .compact-grid-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   TRANSPARENCIA UNIFICADA EN TODAS LAS PÁGINAS
+   ========================================== */
+
+:root {
+    --bst-glass-bg: rgba(10, 10, 10, 0.45);
+    --bst-glass-border: 1px solid rgba(212, 175, 55, 0.45);
+    --bst-glass-blur: blur(8px);
+}
+
+.custom-icon {
+    mix-blend-mode: lighten !important;
+}
+
+.stats-bar,
+.geo-header-card,
+.right-panel-list,
+.barber-card,
+.barber-card-online,
+.card-barbero,
+.barberia-card,
+.barberia-profile-section,
+.detail-box,
+.reserva-card,
+.agenda-header-card,
+.citas-container,
+.auth-tabs,
+.days-grid,
+.days-grid-compact {
+    background: var(--bst-glass-bg) !important;
+    background-color: var(--bst-glass-bg) !important;
+    border: var(--bst-glass-border) !important;
+    backdrop-filter: var(--bst-glass-blur) !important;
+    -webkit-backdrop-filter: var(--bst-glass-blur) !important;
+}

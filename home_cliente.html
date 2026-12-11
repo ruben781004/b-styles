@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio Cliente - Barbería</title>
+    <!-- FontAwesome para los iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0b1f22; /* Fondo oscuro principal */
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Barra superior / Header */
+        header {
+            width: 100%;
+            max-width: 480px;
+            padding: 20px 20px 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .saludo h1 {
+            font-size: 20px;
+            color: #d4af37; /* Acento dorado */
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .saludo p {
+            font-size: 13px;
+            color: #b0c4c7;
+            margin-top: 2px;
+        }
+
+        .btn-salir {
+            background: transparent;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-salir:active {
+            background-color: #d4af37;
+            color: #0b1f22;
+        }
+
+        /* Contenedor principal */
+        main {
+            width: 100%;
+            max-width: 480px;
+            padding: 24px 20px;
+            flex: 1;
+        }
+
+        .titulo-seccion {
+            font-size: 15px;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        /* Grilla de 2 columnas para móviles */
+        .grid-iconos {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        /* Tarjeta individual de cada icono */
+        .card-icono {
+            background-color: #123033; /* Verde azulado oscuro acorde a tu diseño */
+            border: 2px solid #d4af37;
+            border-radius: 18px;
+            padding: 24px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #ffffff;
+            transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            min-height: 145px;
+        }
+
+        .card-icono:hover {
+            background-color: #173d41;
+        }
+
+        .card-icono:active {
+            transform: scale(0.95);
+            background-color: #1c4a4f;
+        }
+
+        /* Círculo del icono */
+        .icono-circulo {
+            width: 64px;
+            height: 64px;
+            background-color: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            font-size: 26px;
+            color: #d4af37;
+        }
+
+        .card-icono span {
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+
+        .card-icono small {
+            font-size: 11px;
+            color: #9eb3b6;
+            margin-top: 4px;
+            text-align: center;
+        }
+
+        /* Pie de página */
+        footer {
+            width: 100%;
+            max-width: 480px;
+            padding: 16px;
+            text-align: center;
+            font-size: 12px;
+            color: #6c8487;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="saludo">
+            <h1>¡Hola, Cliente!</h1>
+            <p>Bienvenido a tu panel</p>
+        </div>
+        <a href="index.html" class="btn-salir">
+            <i class="fas fa-sign-out-alt"></i> Salir
+        </a>
+    </header>
+
+    <main>
+        <h2 class="titulo-seccion">¿Qué deseas hacer hoy?</h2>
+
+        <div class="grid-iconos">
+            <!-- Opción 1: Agendar Cita -->
+            <a href="agendar.html" class="card-icono">
+                <div class="icono-circulo">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <span>Agendar Cita</span>
+                <small>Elige barbero y hora</small>
+            </a>
+
+            <!-- Opción 2: Mis Citas -->
+            <a href="mis_citas.html" class="card-icono">
+                <div class="icono-circulo">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <span>Mis Citas</span>
+                <small>Próximas reservas</small>
+            </a>
+
+            <!-- Opción 3: Servicios y Precios -->
+            <a href="servicios.html" class="card-icono">
+                <div class="icono-circulo">
+                    <i class="fas fa-cut"></i>
+                </div>
+                <span>Servicios</span>
+                <small>Cortes y tarifas</small>
+            </a>
+
+            <!-- Opción 4: Nuestros Barberos -->
+            <a href="barberos.html" class="card-icono">
+                <div class="icono-circulo">
+                    <i class="fas fa-users"></i>
+                </div>
+                <span>Barberos</span>
+                <small>Conoce al equipo</small>
+            </a>
+
+            <!-- Opción 5: Mi Perfil -->
+            <a href="perfil.html" class="card-icono">
+                <div class="icono-circulo">
+                    <i class="fas fa-user-cog"></i>
+                </div>
+                <span>Mi Perfil</span>
+                <small>Tus datos personales</small>
+            </a>
+
+            <!-- Opción 6: Ubicación / Contacto -->
+            <a href="contacto.html" class="card-icono">
+                <div class="icono-circulo">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <span>Ubicación</span>
+                <small>Cómo llegar y horarios</small>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Barbería - Todos los derechos reservados
+    </footer>
+
+</body>
+</html>
